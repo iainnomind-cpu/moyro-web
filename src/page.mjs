@@ -98,21 +98,11 @@ ${partials.icons}
       </div>
       <aside class="hero-card rise" style="--d:.6s" aria-labelledby="h-mini">
         <h2 id="h-mini">Clases de presión <span>PSI de trabajo</span></h2>
-        <div class="hg-dial">
-          <svg id="hg" viewBox="0 0 240 200" role="img" aria-label="Manómetro de 0 a 6,500 psi que recorre las cuatro clases de presión">
-            <circle cx="120" cy="120" r="108" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.2)" stroke-width="1.5"/>
-            <g id="hg-zones"></g><g id="hg-ticks"></g>
-            <g id="hg-nums" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="700" font-size="13" fill="rgba(255,255,255,.8)" text-anchor="middle"></g>
-            <text x="120" y="92" text-anchor="middle" font-family="Barlow, sans-serif" font-size="8.5" font-weight="700" letter-spacing="1" fill="rgba(255,255,255,.55)">PSI ×1000</text>
-            <g id="hg-needle" transform="rotate(-120 120 120)"><path d="M117.6 130 L120 30 L122.4 130 Z" fill="#FF6600"/><circle cx="120" cy="120" r="9" fill="#04252A" stroke="#FF6600" stroke-width="2.5"/></g>
-          </svg>
-          <div class="hg-read" aria-live="polite"><strong id="hg-v">0</strong><small>psi</small><span id="hg-c">&nbsp;</span></div>
-        </div>
-        <div class="hg-list" role="group" aria-label="Elegir clase de presión">
-          <button type="button" data-v="1000" data-t="Presión baja" data-c="#5CC0C7" aria-pressed="false"><i style="background:#3FA2A8"></i><span><b>Baja</b><small>hasta 1,000</small></span></button>
-          <button type="button" data-v="3000" data-t="Presión mediana" data-c="#86D3D8" aria-pressed="false"><i style="background:#4FB8C0"></i><span><b>Mediana</b><small>1,000 – 3,000</small></span></button>
-          <button type="button" data-v="5000" data-t="Presión alta" data-c="#F5A04A" aria-pressed="false"><i style="background:#F59A1E"></i><span><b>Alta</b><small>3,000 – 5,000</small></span></button>
-          <button type="button" data-v="6000" data-t="Presión extrema" data-c="#FF7A1F" aria-pressed="false"><i style="background:#FF6600"></i><span><b>Extrema</b><small>5,000 – 6,500</small></span></button>
+        <div class="mini-classes">
+          <div class="mc"><b>Baja</b><div class="bar"><i style="--w:.16;background:var(--z-baja)"></i></div><small>hasta 1,000</small></div>
+          <div class="mc"><b>Mediana</b><div class="bar"><i style="--w:.47;background:#4FB8C0;transition-delay:.15s"></i></div><small>1,000 – 3,000</small></div>
+          <div class="mc"><b>Alta</b><div class="bar"><i style="--w:.78;background:var(--z-alta);transition-delay:.3s"></i></div><small>3,000 – 5,000</small></div>
+          <div class="mc"><b>Extrema</b><div class="bar"><i style="--w:1;background:var(--orange);transition-delay:.45s"></i></div><small>5,000 – 6,500</small></div>
         </div>
         <a href="#presiones">Ver cómo está hecha cada una${icon('arrow')}</a>
       </aside>

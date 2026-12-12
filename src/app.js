@@ -261,41 +261,6 @@
   if('IntersectionObserver' in window){ var io2 = new IntersectionObserver(function(es){ if(es[0].isIntersecting){ startGauge(); io2.disconnect(); } }, {threshold:.35}); io2.observe($('.gauge')); } else startGauge();
 
 
-  /* ===== manómetro de la portada ===== */
-  (function(){
-    var svg = $('#hg'); if(!svg) return;
-    var MX = 6500, R0 = 120;
-    function A(v){ return -120 + v / MX * 240; }
-    function P(v, R){ var a = A(v) * Math.PI / 180; return [R0 + R * Math.sin(a), R0 - R * Math.cos(a)]; }
-    function ARC(a, b, R){ var p1 = P(a, R), p2 = P(b, R); return 'M' + p1[0].toFixed(2) + ' ' + p1[1].toFixed(2) + ' A' + R + ' ' + R + ' 0 ' + ((A(b) - A(a)) > 180 ? 1 : 0) + ' 1 ' + p2[0].toFixed(2) + ' ' + p2[1].toFixed(2); }
-    [[0,1000,'#3FA2A8'],[1000,3000,'#4FB8C0'],[3000,5000,'#F59A1E'],[5000,6500,'#FF6600']].forEach(function(z){ $('#hg-zones').appendChild(el('path', {d:ARC(z[0], z[1], 94), stroke:z[2], 'stroke-width':7, fill:'none'})); });
-    for(var v = 0; v <= MX; v += 250){
-      var mj = v % 1000 === 0, a = P(v, 86), b = P(v, mj ? 74 : v % 500 === 0 ? 79 : 82);
-      $('#hg-ticks').appendChild(el('line', {x1:a[0].toFixed(2), y1:a[1].toFixed(2), x2:b[0].toFixed(2), y2:b[1].toFixed(2), stroke:'#fff', 'stroke-width':mj ? 2 : 1, opacity:mj ? .9 : .45, 'stroke-linecap':'round'}));
-      if(mj){ var q = P(v, 62), t = el('text', {x:q[0].toFixed(2), y:(q[1] + 4.5).toFixed(2)}); t.textContent = v / 1000; $('#hg-nums').appendChild(t); }
-    }
-    var nd = $('#hg-needle'), out = $('#hg-v'), lab = $('#hg-c'), box = $('.hg-dial');
-    var c = 0, vl = 0, tg = 0, rf = null;
-    function draw(x){ nd.setAttribute('transform', 'rotate(' + A(Math.max(-60, Math.min(6560, x))).toFixed(2) + ' 120 120)'); out.textContent = fmt(Math.max(0, Math.round(x / 10) * 10)); }
-    function tick(){ vl = (vl + (tg - c) * 0.07) * 0.82; c += vl; draw(c); if(Math.abs(tg - c) > 1 || Math.abs(vl) > 1){ rf = requestAnimationFrame(tick); } else { c = tg; draw(c); rf = null; } }
-    var btns = $$('.hg-list button'), idx = 0, timer = null, paused = false, visible = true;
-    function go(i, user){
-      idx = i; var b = btns[i];
-      btns.forEach(function(o){ o.setAttribute('aria-pressed', o === b); });
-      tg = +b.getAttribute('data-v'); lab.textContent = b.getAttribute('data-t'); box.style.setProperty('--zc', b.getAttribute('data-c'));
-      if(reduce){ c = tg; draw(c); } else if(!rf){ rf = requestAnimationFrame(tick); }
-      if(user){ paused = true; clearInterval(timer); }
-    }
-    btns.forEach(function(b, i){ b.addEventListener('click', function(){ go(i, true); }); });
-    function auto(){ clearInterval(timer); if(reduce || paused) return; timer = setInterval(function(){ if(visible) go((idx + 1) % btns.length); }, 2600); }
-    var card = $('.hero-card');
-    card.addEventListener('mouseenter', function(){ clearInterval(timer); });
-    card.addEventListener('mouseleave', auto);
-    if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ visible = es[0].isIntersecting; }).observe(card); }
-    draw(0);
-    setTimeout(function(){ go(0); auto(); }, reduce ? 0 : 900);
-  })();
-
   /* ===== formulario → WhatsApp ===== */
   $('#form').addEventListener('submit', function(e){
     e.preventDefault();

@@ -92,20 +92,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .mc .bar i{display:block;height:100%;border-radius:inherit;transform-origin:left;transform:scaleX(var(--w))}
 .js .mc .bar i{transform:scaleX(0);transition:transform 1.4s var(--ease)}
 .loaded .mc .bar i{transform:scaleX(var(--w))}
-.mc small{font-variant-numeric:tabular-nums;color:rgba(255,255,255,.75);font-size:13.5px;min-width:72px;text-align:right}
-.hg-dial{position:relative;width:min(240px,100%);margin:4px auto 0}
-.hg-dial svg{display:block;width:100%;height:auto}
-.hg-read{position:absolute;left:0;right:0;top:64%;text-align:center;line-height:1}
-.hg-read strong{font-family:var(--display);font-size:36px;font-weight:800;font-variant-numeric:tabular-nums}
-.hg-read small{margin-left:4px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.7)}
-.hg-read span{display:block;margin-top:5px;font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--zc,#FF7A1F);transition:color .4s}
-.hg-list{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
-.hg-list button{display:flex;align-items:center;gap:9px;min-height:44px;padding:7px 10px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#fff;font:inherit;text-align:left;cursor:pointer;transition:background .25s,border-color .25s}
-.hg-list button:hover{background:rgba(255,255,255,.1)}
-.hg-list button[aria-pressed="true"]{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.45)}
-.hg-list i{width:10px;height:10px;border-radius:50%;flex:none}
-.hg-list b{display:block;font-family:var(--display);font-size:16px;letter-spacing:.04em;text-transform:uppercase;line-height:1.1}
-.hg-list small{display:block;font-size:12.5px;color:rgba(255,255,255,.72);font-variant-numeric:tabular-nums}
+.mc small{font-variant-numeric:tabular-nums;color:rgba(255,255,255,.75);font-size:13.5px;min-width:96px;text-align:right}
 .hero-card a{display:inline-flex;margin-top:14px;font-weight:600;font-size:14.5px;color:#86D3D8;text-decoration:none;gap:6px;align-items:center}
 .hero-card a svg{width:16px;height:16px}
 .hero-card a:hover{color:#fff}
@@ -423,3 +410,5 @@ a.c-item:hover{border-color:var(--teal);transform:translateX(4px);box-shadow:0 1
 .marquee img{filter:grayscale(1) contrast(1.15);opacity:.88;transition:filter .3s,opacity .3s}
 .marquee li:hover img{filter:none;opacity:1}
 @media (prefers-reduced-motion:reduce){.marquee{-webkit-mask-image:none;mask-image:none}.marquee-track{animation:none;flex-wrap:wrap;justify-content:center;width:auto;padding:0 20px}.marquee-track li[aria-hidden]{display:none}}
+
+.gallery{padding-top:clamp(24px,3vw,48px)}
