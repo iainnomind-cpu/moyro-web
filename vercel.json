@@ -1,0 +1,12 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/opcion-a", "destination": "/", "permanent": true },
+    { "source": "/opcion-a/(.*)", "destination": "/", "permanent": true },
+    { "source": "/opcion-b", "destination": "/", "permanent": true },
+    { "source": "/opcion-b/(.*)", "destination": "/", "permanent": true }
+  ],
+  "headers": [
+    { "source": "/img/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }] }
+  ]
+}
