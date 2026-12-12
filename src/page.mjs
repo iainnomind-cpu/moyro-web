@@ -21,6 +21,13 @@ export function render(d, { pic, partials, css, js }) {
   const ab = d.nosotros || {};
   const te = d.testimonios || {};
   const cs = d.contacto_seccion || {};
+  const ga = d.galeria || {};
+  const fotos = list(ga.fotos).filter((f) => f.imagen);
+  const cl = d.clientes || {};
+  const clientes = list(cl.lista).filter((x) => x.logo);
+  const ma = d.marcas || {};
+  const marcas = list(ma.lista).filter((x) => x.logo);
+  const logoTile = (x, hidden) => `<li${hidden ? ' aria-hidden="true"' : ''}>${pic(x.logo, { alt: hidden ? '' : x.nombre, sizes: '170px' }).html}</li>`;
   const pasos = list(pr.pasos);
   const quotes = list(te.lista).filter((q) => q.texto);
   const direccion = [c.direccion, c.ciudad].filter(Boolean).join(', ');
@@ -46,12 +53,12 @@ export function render(d, { pic, partials, css, js }) {
 <title>${e(d.seo?.titulo)}</title>
 <meta name="description" content="${e(d.seo?.descripcion)}">
 <link rel="canonical" href="https://moyro.com.mx/">
-<meta name="theme-color" content="#06322C">
+<meta name="theme-color" content="#06363B">
 <meta property="og:title" content="${e(d.seo?.titulo)}">
 <meta property="og:description" content="${e(d.seo?.descripcion)}">
-${ogImg ? `<meta property="og:image" content="${e(ogImg)}">` : ''}
+<meta property="og:image" content="https://moyro.com.mx${e(ogImg || '/img/logo-og.jpg')}">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230C846F'/%3E%3Cpath d='M14 12h11l7 14 7-14h11L37 36v16H27V36z' fill='%23FF4316'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230E747A'/%3E%3Cpath d='M10 10h10l12 20 12-20h10L37 38v18H27V38z' fill='%23fff'/%3E%3Cpath d='M14 10h8l10 17 10-17h8L36 35v21h-8V35z' fill='%23FF6600'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -66,7 +73,7 @@ ${css}</style>
 ${partials.icons}
 <header class="hdr" id="hdr">
   <div class="wrap hdr-in">
-    <a class="logo" href="#inicio" aria-label="Mangueras y Conexiones MOYRO, inicio"><svg viewBox="0 0 250 92" aria-hidden="true"><use href="#logo"/></svg></a>
+    <a class="logo" href="#inicio" aria-label="Mangueras y Conexiones MOYRO, inicio"><picture class="lg-n"><source type="image/webp" srcset="/img/logo.webp"><img src="/img/logo.png" alt="" width="640" height="185"></picture><img class="lg-l" src="/img/logo-claro.webp" alt="" width="640" height="185"></a>
     <nav class="nav" id="nav" aria-label="Principal">
       ${nav.map(([h, t]) => `<a href="${h}">${t}</a>`).join('\n      ')}
     </nav>
@@ -90,12 +97,22 @@ ${partials.icons}
         </div>
       </div>
       <aside class="hero-card rise" style="--d:.6s" aria-labelledby="h-mini">
-        <h2 id="h-mini">Clases de presión <span>bar de trabajo</span></h2>
-        <div class="mini-classes">
-          <div class="mc"><b>Baja</b><div class="bar"><i style="--w:.16;background:var(--z-baja)"></i></div><small>hasta 70</small></div>
-          <div class="mc"><b>Mediana</b><div class="bar"><i style="--w:.47;background:#4FC3A8;transition-delay:.15s"></i></div><small>70 – 210</small></div>
-          <div class="mc"><b>Alta</b><div class="bar"><i style="--w:.78;background:var(--z-alta);transition-delay:.3s"></i></div><small>210 – 350</small></div>
-          <div class="mc"><b>Extrema</b><div class="bar"><i style="--w:1;background:var(--orange);transition-delay:.45s"></i></div><small>350 – 450</small></div>
+        <h2 id="h-mini">Clases de presión <span>PSI de trabajo</span></h2>
+        <div class="hg-dial">
+          <svg id="hg" viewBox="0 0 240 200" role="img" aria-label="Manómetro de 0 a 6,500 psi que recorre las cuatro clases de presión">
+            <circle cx="120" cy="120" r="108" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.2)" stroke-width="1.5"/>
+            <g id="hg-zones"></g><g id="hg-ticks"></g>
+            <g id="hg-nums" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="700" font-size="13" fill="rgba(255,255,255,.8)" text-anchor="middle"></g>
+            <text x="120" y="92" text-anchor="middle" font-family="Barlow, sans-serif" font-size="8.5" font-weight="700" letter-spacing="1" fill="rgba(255,255,255,.55)">PSI ×1000</text>
+            <g id="hg-needle" transform="rotate(-120 120 120)"><path d="M117.6 130 L120 30 L122.4 130 Z" fill="#FF6600"/><circle cx="120" cy="120" r="9" fill="#04252A" stroke="#FF6600" stroke-width="2.5"/></g>
+          </svg>
+          <div class="hg-read" aria-live="polite"><strong id="hg-v">0</strong><small>psi</small><span id="hg-c">&nbsp;</span></div>
+        </div>
+        <div class="hg-list" role="group" aria-label="Elegir clase de presión">
+          <button type="button" data-v="1000" data-t="Presión baja" data-c="#5CC0C7" aria-pressed="false"><i style="background:#3FA2A8"></i><span><b>Baja</b><small>hasta 1,000</small></span></button>
+          <button type="button" data-v="3000" data-t="Presión mediana" data-c="#86D3D8" aria-pressed="false"><i style="background:#4FB8C0"></i><span><b>Mediana</b><small>1,000 – 3,000</small></span></button>
+          <button type="button" data-v="5000" data-t="Presión alta" data-c="#F5A04A" aria-pressed="false"><i style="background:#F59A1E"></i><span><b>Alta</b><small>3,000 – 5,000</small></span></button>
+          <button type="button" data-v="6000" data-t="Presión extrema" data-c="#FF7A1F" aria-pressed="false"><i style="background:#FF6600"></i><span><b>Extrema</b><small>5,000 – 6,500</small></span></button>
         </div>
         <a href="#presiones">Ver cómo está hecha cada una${icon('arrow')}</a>
       </aside>
@@ -143,6 +160,13 @@ ${ticker ? `<div class="ticker" aria-hidden="true"><div class="ticker-track">${t
     </div>
   </div>
 </section>
+
+${marcas.length ? `<section class="brands" aria-labelledby="h-brands">
+  <div class="wrap">
+    <div class="brands-head reveal"><h2 id="h-brands">${e(ma.titulo)}</h2>${ma.intro ? `<p>${e(ma.intro)}</p>` : ''}</div>
+    <ul class="brand-grid reveal">${marcas.map((x) => logoTile(x)).join('')}</ul>
+  </div>
+</section>` : ''}
 
 <section class="sec classes on-dark" id="presiones" aria-labelledby="h-cls">
   <div class="wrap">
@@ -208,6 +232,25 @@ ${pasos.length ? `<section class="sec" aria-labelledby="h-proc">
   </div>
 </section>
 
+${fotos.length ? `<section class="sec gallery" aria-labelledby="h-gal">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="reveal"><span class="eyebrow">Nuestro taller</span><h2 id="h-gal">${e(ga.titulo)}</h2></div>
+      ${ga.intro ? `<p class="reveal" style="--d:.1s">${e(ga.intro)}</p>` : ''}
+    </div>
+    <div class="gal">
+      ${fotos.map((f, i) => `<figure class="reveal" style="--d:${((i % 4) * 0.06).toFixed(2)}s">${pic(f.imagen, { alt: f.alt, sizes: i === 0 ? '(max-width:800px) 100vw, 50vw' : '(max-width:800px) 50vw, 25vw' }).html}${f.alt ? `<figcaption>${e(f.alt)}</figcaption>` : ''}</figure>`).join('\n      ')}
+    </div>
+  </div>
+</section>` : ''}
+
+${clientes.length ? `<section class="clients" aria-labelledby="h-cli">
+  <div class="wrap"><h2 id="h-cli" class="reveal">${e(cl.titulo)}</h2></div>
+  <div class="marquee reveal">
+    <ul class="marquee-track">${clientes.map((x) => logoTile(x)).join('')}${clientes.map((x) => logoTile(x, true)).join('')}</ul>
+  </div>
+</section>` : ''}
+
 ${quotes.length ? `<section class="quotes" aria-labelledby="h-q">
   <div class="wrap">
     <h2 id="h-q" class="reveal">${e(te.titulo)}</h2>
@@ -259,7 +302,7 @@ ${quotes.length ? `<section class="quotes" aria-labelledby="h-q">
   <div class="wrap">
     <div class="ftr-top">
       <div>
-        <a class="logo" href="#inicio" aria-label="MOYRO, volver al inicio"><svg viewBox="0 0 250 92" aria-hidden="true"><use href="#logo"/></svg></a>
+        <a class="logo on-dark-logo" href="#inicio" aria-label="MOYRO, volver al inicio"><img src="/img/logo-claro.webp" alt="" width="640" height="185"></a>
         <div class="social">
           ${socials}
         </div>

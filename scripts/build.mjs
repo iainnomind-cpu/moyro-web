@@ -49,6 +49,23 @@ for (const src of srcs) {
   console.log(`✓ ${src} → ${variants.length} tamaños`);
 }
 
+// Logo original: versión normal y versión con letras blancas para fondos oscuros
+{
+  const src = path.join(root, 'src/assets/logo.png');
+  const { data, info } = await sharp(src).resize({ width: 640 }).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const light = Buffer.from(data);
+  for (let i = 0; i < light.length; i += 4) {
+    const [r, g, b] = [light[i], light[i + 1], light[i + 2]];
+    if (Math.max(r, g, b) - Math.min(r, g, b) < 24 && r < 140) { light[i] = light[i + 1] = light[i + 2] = 255; }
+  }
+  const raw = { raw: { width: info.width, height: info.height, channels: 4 } };
+  await sharp(data, raw).webp({ quality: 92, alphaQuality: 100 }).toFile(path.join(out, 'img/logo.webp'));
+  await sharp(data, raw).png({ compressionLevel: 9, palette: true }).toFile(path.join(out, 'img/logo.png'));
+  await sharp(light, raw).webp({ quality: 92, alphaQuality: 100 }).toFile(path.join(out, 'img/logo-claro.webp'));
+  await sharp(src).resize({ width: 1200 }).flatten({ background: '#ffffff' }).extend({ top: 160, bottom: 160, left: 0, right: 0, background: '#ffffff' }).jpeg({ quality: 88 }).toFile(path.join(out, 'img/logo-og.jpg'));
+  console.log('✓ logo');
+}
+
 // Genera <picture> con WebP en varios tamaños y JPG de respaldo
 function pic(src, { alt = '', sizes = '100vw', eager = false, id } = {}) {
   const m = manifest.get(src);

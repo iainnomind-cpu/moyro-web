@@ -53,10 +53,10 @@
 
   /* ===== clases de presión: corte de manguera ===== */
   var CLASSES = {
-    baja:   {t:'baja', c:'#5CC4B0', r:'Hasta 70 bar · hasta 1,000 psi', d:'Para succión, retorno y líneas de baja presión. Su refuerzo textil, a veces con alambre helicoidal, evita que la manguera se colapse cuando la bomba succiona.', ref:'Trenza textil y alambre helicoidal', n:'SAE 100R4 · 100R6', u:'Succión, retorno, aire y agua', di:'½″ a 4″', layers:[{p:'textile', w:18}], lg:'#E6D3A8', lgt:'Trenza textil'},
-    media:  {t:'mediana', c:'#7FD4C3', r:'70 – 210 bar · 1,000 – 3,000 psi', d:'La manguera de uso general en maquinaria: una malla de acero trenzado le da fuerza sin perder flexibilidad. Ideal para circuitos de mediana presión y equipo agrícola.', ref:'1 malla de acero trenzado', n:'SAE 100R1AT · EN 853 1SN', u:'Implementos, dirección, equipo agrícola', di:'¼″ a 2″', layers:[{p:'braid', w:20}], lg:'#9FB1B0', lgt:'Malla de acero'},
-    alta:   {t:'alta', c:'#F5A04A', r:'210 – 350 bar · 3,000 – 5,000 psi', d:'Dos mallas de acero separadas por una capa de hule. Es la más usada en retroexcavadoras, grúas y prensas por su balance entre presión, flexibilidad y precio.', ref:'2 mallas de acero trenzado', n:'SAE 100R2AT · EN 853 2SN', u:'Maquinaria de obra, prensas, volteos', di:'¼″ a 2″', layers:[{p:'braid', w:15},{p:'braid', w:15}], lg:'#9FB1B0', lgt:'Mallas de acero'},
-    extrema:{t:'extrema', c:'#FF6A43', r:'350 – 450 bar · 5,000 – 6,500 psi', d:'Cuatro o seis capas de alambre en espiral, cada una en sentido contrario. Resisten los picos y golpes de presión constantes de la maquinaria más pesada.', ref:'4 o 6 espirales de acero', n:'EN 856 4SP · 4SH · SAE 100R13', u:'Tractores de oruga, excavadoras, minería', di:'¼″ a 2″', layers:[{p:'spiral', w:9},{p:'spiral', w:9},{p:'spiral', w:9},{p:'spiral', w:9}], lg:'#B9C7C6', lgt:'Espirales de acero'}
+    baja:   {t:'baja', c:'#5CC0C7', r:'Hasta 1,000 psi · 70 bar', d:'Para succión, retorno y líneas de baja presión. Su refuerzo textil, a veces con alambre helicoidal, evita que la manguera se colapse cuando la bomba succiona.', ref:'Trenza textil y alambre helicoidal', n:'SAE 100R4 · 100R6', u:'Succión, retorno, aire y agua', di:'½″ a 4″', layers:[{p:'textile', w:18}], lg:'#E6D3A8', lgt:'Trenza textil'},
+    media:  {t:'mediana', c:'#86D3D8', r:'1,000 – 3,000 psi · 70 – 210 bar', d:'La manguera de uso general en maquinaria: una malla de acero trenzado le da fuerza sin perder flexibilidad. Ideal para circuitos de mediana presión y equipo agrícola.', ref:'1 malla de acero trenzado', n:'SAE 100R1AT · EN 853 1SN', u:'Implementos, dirección, equipo agrícola', di:'¼″ a 2″', layers:[{p:'braid', w:20}], lg:'#9FB1B0', lgt:'Malla de acero'},
+    alta:   {t:'alta', c:'#F5A04A', r:'3,000 – 5,000 psi · 210 – 350 bar', d:'Dos mallas de acero separadas por una capa de hule. Es la más usada en retroexcavadoras, grúas y prensas por su balance entre presión, flexibilidad y precio.', ref:'2 mallas de acero trenzado', n:'SAE 100R2AT · EN 853 2SN', u:'Maquinaria de obra, prensas, volteos', di:'¼″ a 2″', layers:[{p:'braid', w:15},{p:'braid', w:15}], lg:'#9FB1B0', lgt:'Mallas de acero'},
+    extrema:{t:'extrema', c:'#FF7A1F', r:'5,000 – 6,500 psi · 350 – 450 bar', d:'Cuatro o seis capas de alambre en espiral, cada una en sentido contrario. Resisten los picos y golpes de presión constantes de la maquinaria más pesada.', ref:'4 o 6 espirales de acero', n:'EN 856 4SP · 4SH · SAE 100R13', u:'Tractores de oruga, excavadoras, minería', di:'¼″ a 2″', layers:[{p:'spiral', w:9},{p:'spiral', w:9},{p:'spiral', w:9},{p:'spiral', w:9}], lg:'#B9C7C6', lgt:'Espirales de acero'}
   };
   var ringsG = $('#rings'), panel = $('#cls-panel'), curCls = null;
   function drawRings(L, instant){
@@ -95,35 +95,36 @@
   setCls('media', true);
 
   /* ===== manómetro ===== */
-  function ang(v){ return -120 + v / 450 * 240; }
+  var MAXP = 6500;
+  function ang(v){ return -120 + v / MAXP * 240; }
   function pt(v, R){ var a = ang(v) * Math.PI / 180; return [200 + R * Math.sin(a), 205 - R * Math.cos(a)]; }
   function arc(a, b, R){ var p1 = pt(a, R), p2 = pt(b, R), large = (ang(b) - ang(a)) > 180 ? 1 : 0; return 'M' + p1[0].toFixed(2) + ' ' + p1[1].toFixed(2) + ' A' + R + ' ' + R + ' 0 ' + large + ' 1 ' + p2[0].toFixed(2) + ' ' + p2[1].toFixed(2); }
   var ZONES = [
-    {from:0, to:70, c:'#3FA796', t:'Presión baja'},
-    {from:70, to:210, c:'#0C846F', t:'Presión mediana'},
-    {from:210, to:350, c:'#F28A1E', t:'Presión alta'},
-    {from:350, to:450, c:'#E0360B', t:'Presión extrema'}
+    {from:0, to:1000, c:'#3FA2A8', t:'Presión baja'},
+    {from:1000, to:3000, c:'#0E747A', t:'Presión mediana'},
+    {from:3000, to:5000, c:'#F59A1E', t:'Presión alta'},
+    {from:5000, to:6500, c:'#E85500', t:'Presión extrema'}
   ];
   ZONES.forEach(function(z){ z.el = el('path', {d:arc(z.from, z.to, 147), stroke:z.c, 'stroke-width':12, fill:'none', opacity:.45}); $('#zones').appendChild(z.el); });
-  for(var v = 0; v <= 450; v += 10){
-    var major = v % 50 === 0, a = pt(v, 139), b = pt(v, major ? 123 : 131);
-    $('#ticks').appendChild(el('line', {x1:a[0].toFixed(2), y1:a[1].toFixed(2), x2:b[0].toFixed(2), y2:b[1].toFixed(2), stroke:'#06322C', 'stroke-width': major ? 2.4 : 1.1, 'stroke-linecap':'round', opacity: major ? 1 : .55}));
-    if(major){ var q = pt(v, 106), t = el('text', {x:q[0].toFixed(2), y:(q[1] + 6).toFixed(2)}); t.textContent = v; $('#nums').appendChild(t); }
+  for(var v = 0; v <= MAXP; v += 250){
+    var major = v % 1000 === 0, a = pt(v, 139), b = pt(v, major ? 123 : v % 500 === 0 ? 128 : 132);
+    $('#ticks').appendChild(el('line', {x1:a[0].toFixed(2), y1:a[1].toFixed(2), x2:b[0].toFixed(2), y2:b[1].toFixed(2), stroke:'#06363B', 'stroke-width': major ? 2.4 : 1.1, 'stroke-linecap':'round', opacity: major ? 1 : .55}));
+    if(major){ var q = pt(v, 106), t = el('text', {x:q[0].toFixed(2), y:(q[1] + 6).toFixed(2)}); t.textContent = v / 1000; $('#nums').appendChild(t); }
   }
   var needle = $('#needle'), gv = $('#gv'), gu = $('#gu');
   var cur = 0, vel = 0, target = 0, raf = null, gaugeLive = false;
   function render(x){
-    needle.setAttribute('transform', 'rotate(' + ang(Math.max(-6, Math.min(456, x))).toFixed(2) + ' 200 205)');
+    needle.setAttribute('transform', 'rotate(' + ang(Math.max(-90, Math.min(6590, x))).toFixed(2) + ' 200 205)');
     var s = Math.max(0, x);
-    gv.textContent = fmt(s, s < 10 ? 1 : 0);
-    gu.textContent = fmt(s * 14.5038) + ' psi';
+    gv.textContent = fmt(Math.round(s / 10) * 10);
+    gu.textContent = fmt(s / 14.5038, 1) + ' bar';
   }
   function step(){
     vel = (vel + (target - cur) * 0.085) * 0.8; cur += vel; render(cur);
     if(Math.abs(target - cur) > 0.2 || Math.abs(vel) > 0.2){ raf = requestAnimationFrame(step); } else { cur = target; render(cur); raf = null; }
   }
   function gaugeTo(v){ target = v; if(!gaugeLive) return; if(reduce){ cur = v; render(v); return; } if(!raf) raf = requestAnimationFrame(step); }
-  function zoneOf(bar){ for(var i = 0; i < ZONES.length; i++){ if(bar <= ZONES[i].to) return ZONES[i]; } return ZONES[3]; }
+  function zoneOf(bar){ bar = bar * 14.5038; for(var i = 0; i < ZONES.length; i++){ if(bar <= ZONES[i].to) return ZONES[i]; } return ZONES[3]; }
 
   /* ===== calculadora de presión ===== */
   var SIZES = ['¼″','⅜″','½″','⅝″','¾″','1″','1¼″','1½″','2″'];
@@ -166,10 +167,10 @@
       if(p == null) return;
       if(p < bar) h.el.classList.add('no');
       else if(!best || p < best.p[dIdx]) best = h;
-      h.el.querySelector('.p').innerHTML = fmt(p) + ' bar<small>' + fmt(psi(p)) + ' psi</small>';
+      h.el.querySelector('.p').innerHTML = fmt(psi(p)) + ' psi<small>' + fmt(p) + ' bar</small>';
     });
     if(bar && best){ best.el.classList.add('best'); best.el.querySelector('.bwrap').innerHTML = '<span class="badge">IDEAL</span>'; }
-    gaugeTo(Math.min(bar, 470));
+    gaugeTo(Math.min(bar * 14.5038, 6800));
     var z = zoneOf(bar);
     ZONES.forEach(function(o){ var on = bar && o === z; o.el.setAttribute('opacity', on ? 1 : .3); o.el.setAttribute('stroke-width', on ? 16 : 12); });
     var vd = $('#verdict');
@@ -177,9 +178,9 @@
     vd.style.setProperty('--zc', z.c);
     if(best){
       var bp = best.p[dIdx];
-      okArc.setAttribute('d', arc(Math.min(bar, 450), Math.min(bp, 450), 158)); okArc.setAttribute('opacity', bp > bar + 2 ? .9 : 0);
+      okArc.setAttribute('d', arc(Math.min(bar * 14.5038, MAXP), Math.min(bp * 14.5038, MAXP), 158)); okArc.setAttribute('opacity', bp > bar + 2 ? .9 : 0);
       $('#vt').textContent = z.t + ': use ' + best.n + ' de ' + SIZES[dIdx];
-      $('#vs').textContent = 'Resiste hasta ' + fmt(bp) + ' bar (' + fmt(psi(bp)) + ' psi), ' + Math.round((bp / bar - 1) * 100) + '% arriba de su presión de trabajo.';
+      $('#vs').textContent = 'Resiste hasta ' + fmt(psi(bp)) + ' psi (' + fmt(bp) + ' bar), ' + Math.round((bp / bar - 1) * 100) + '% arriba de su presión de trabajo.';
     } else {
       okArc.setAttribute('opacity', 0);
       $('#vt').textContent = 'Ninguna manguera de ' + SIZES[dIdx] + ' alcanza esa presión';
@@ -201,7 +202,7 @@
     b.addEventListener('click', function(){ $$('#lpills .pill').forEach(function(o){ o.setAttribute('aria-pressed', o === b); }); lineV = +b.getAttribute('data-v'); $('#lhint').textContent = LH[b.getAttribute('data-v')]; calcF(); });
   });
   var dropsG = $('#drops'), drops = [];
-  for(var i = 0; i < 9; i++){ var c = el('circle', {r:4, cy:60, cx:0, fill:'#FF4316'}); dropsG.appendChild(c); drops.push({e:c, x:i * 40}); }
+  for(var i = 0; i < 9; i++){ var c = el('circle', {r:4, cy:60, cx:0, fill:'#FF6600'}); dropsG.appendChild(c); drops.push({e:c, x:i * 40}); }
   var flowSpeed = 1.5, flowRaf = null, flowVis = false;
   function placeDrops(){ drops.forEach(function(d){ d.e.setAttribute('cx', (20 + d.x * 320 / 360).toFixed(1)); }); }
   function flowLoop(){ drops.forEach(function(d){ d.x = (d.x + flowSpeed) % 360; }); placeDrops(); flowRaf = flowVis ? requestAnimationFrame(flowLoop) : null; }
@@ -214,13 +215,13 @@
     for(var j = 0; j < MM.length; j++){ if(MM[j] >= dmin){ idx = j; break; } }
     if(idx < 0){
       $('#fo-in').textContent = '> 2″'; $('#fo-s').textContent = 'Diámetro mínimo calculado: ' + fmt(dmin, 1) + ' mm';
-      fv.style.setProperty('--zc', '#E0360B'); $('#fvt').textContent = 'Caudal muy alto para una sola manguera'; $('#fvs').textContent = 'Considere dos líneas en paralelo o consúltenos.';
+      fv.style.setProperty('--zc', '#E85500'); $('#fvt').textContent = 'Caudal muy alto para una sola manguera'; $('#fvs').textContent = 'Considere dos líneas en paralelo o consúltenos.';
       pipe.setAttribute('y', 30); pipe.setAttribute('height', 60); pipe.setAttribute('rx', 30); flowSpeed = 6; return;
     }
     var d = MM[idx], vreal = (q / 60000) / (Math.PI / 4 * Math.pow(d / 1000, 2));
     $('#fo-in').textContent = SIZES[idx];
     $('#fo-s').textContent = 'Mínimo calculado: ' + fmt(dmin, 1) + ' mm · Elegido: ' + fmt(d, 1) + ' mm';
-    fv.style.setProperty('--zc', '#0C846F');
+    fv.style.setProperty('--zc', '#0E747A');
     $('#fvt').textContent = 'Manguera de ' + SIZES[idx] + ' (medida -' + DASH[idx] + ')';
     $('#fvs').textContent = 'El aceite correrá a ' + fmt(vreal, 1) + ' m/s, dentro del límite de ' + fmt(lineV, 1) + ' m/s para esta línea.';
     var h = 16 + idx * 5.5; pipe.setAttribute('y', (60 - h / 2).toFixed(1)); pipe.setAttribute('height', h.toFixed(1)); pipe.setAttribute('rx', (h / 2).toFixed(1));
@@ -233,7 +234,7 @@
   function setConv(bar, src){
     convIn.forEach(function(inp){ if(inp !== src){ var f = +inp.getAttribute('data-f'), val = bar * f; inp.value = +val.toFixed(f > 10 ? 0 : f < 1 ? 2 : 1); } });
     $('#co-n').textContent = fmt(bar * 14.5038); $('#co-s').textContent = 'psi · ' + fmt(bar, 1) + ' bar · ' + fmt(bar / 10, 2) + ' MPa';
-    var z = zoneOf(bar); $('#cverdict').style.setProperty('--zc', z.c); $('#cvt').textContent = z.t; $('#cvs').textContent = 'Según nuestra guía, ' + fmt(bar, 1) + ' bar corresponde a esta clase de presión.';
+    var z = zoneOf(bar); $('#cverdict').style.setProperty('--zc', z.c); $('#cvt').textContent = z.t; $('#cvs').textContent = 'Según nuestra guía, ' + fmt(bar * 14.5038) + ' psi corresponde a esta clase de presión.';
   }
   convIn.forEach(function(inp){ inp.addEventListener('input', function(){ var v = parseFloat(inp.value); if(isFinite(v) && v >= 0) setConv(v / +inp.getAttribute('data-f'), inp); }); });
   setConv(200, null);
@@ -254,10 +255,46 @@
   function startGauge(){
     if(gaugeLive) return; gaugeLive = true;
     if(reduce){ cur = target; render(cur); return; }
-    var final = target; target = 450; raf = requestAnimationFrame(step);
+    var final = target; target = MAXP; raf = requestAnimationFrame(step);
     setTimeout(function(){ gaugeTo(final); }, 700);
   }
   if('IntersectionObserver' in window){ var io2 = new IntersectionObserver(function(es){ if(es[0].isIntersecting){ startGauge(); io2.disconnect(); } }, {threshold:.35}); io2.observe($('.gauge')); } else startGauge();
+
+
+  /* ===== manómetro de la portada ===== */
+  (function(){
+    var svg = $('#hg'); if(!svg) return;
+    var MX = 6500, R0 = 120;
+    function A(v){ return -120 + v / MX * 240; }
+    function P(v, R){ var a = A(v) * Math.PI / 180; return [R0 + R * Math.sin(a), R0 - R * Math.cos(a)]; }
+    function ARC(a, b, R){ var p1 = P(a, R), p2 = P(b, R); return 'M' + p1[0].toFixed(2) + ' ' + p1[1].toFixed(2) + ' A' + R + ' ' + R + ' 0 ' + ((A(b) - A(a)) > 180 ? 1 : 0) + ' 1 ' + p2[0].toFixed(2) + ' ' + p2[1].toFixed(2); }
+    [[0,1000,'#3FA2A8'],[1000,3000,'#4FB8C0'],[3000,5000,'#F59A1E'],[5000,6500,'#FF6600']].forEach(function(z){ $('#hg-zones').appendChild(el('path', {d:ARC(z[0], z[1], 94), stroke:z[2], 'stroke-width':7, fill:'none'})); });
+    for(var v = 0; v <= MX; v += 250){
+      var mj = v % 1000 === 0, a = P(v, 86), b = P(v, mj ? 74 : v % 500 === 0 ? 79 : 82);
+      $('#hg-ticks').appendChild(el('line', {x1:a[0].toFixed(2), y1:a[1].toFixed(2), x2:b[0].toFixed(2), y2:b[1].toFixed(2), stroke:'#fff', 'stroke-width':mj ? 2 : 1, opacity:mj ? .9 : .45, 'stroke-linecap':'round'}));
+      if(mj){ var q = P(v, 62), t = el('text', {x:q[0].toFixed(2), y:(q[1] + 4.5).toFixed(2)}); t.textContent = v / 1000; $('#hg-nums').appendChild(t); }
+    }
+    var nd = $('#hg-needle'), out = $('#hg-v'), lab = $('#hg-c'), box = $('.hg-dial');
+    var c = 0, vl = 0, tg = 0, rf = null;
+    function draw(x){ nd.setAttribute('transform', 'rotate(' + A(Math.max(-60, Math.min(6560, x))).toFixed(2) + ' 120 120)'); out.textContent = fmt(Math.max(0, Math.round(x / 10) * 10)); }
+    function tick(){ vl = (vl + (tg - c) * 0.07) * 0.82; c += vl; draw(c); if(Math.abs(tg - c) > 1 || Math.abs(vl) > 1){ rf = requestAnimationFrame(tick); } else { c = tg; draw(c); rf = null; } }
+    var btns = $$('.hg-list button'), idx = 0, timer = null, paused = false, visible = true;
+    function go(i, user){
+      idx = i; var b = btns[i];
+      btns.forEach(function(o){ o.setAttribute('aria-pressed', o === b); });
+      tg = +b.getAttribute('data-v'); lab.textContent = b.getAttribute('data-t'); box.style.setProperty('--zc', b.getAttribute('data-c'));
+      if(reduce){ c = tg; draw(c); } else if(!rf){ rf = requestAnimationFrame(tick); }
+      if(user){ paused = true; clearInterval(timer); }
+    }
+    btns.forEach(function(b, i){ b.addEventListener('click', function(){ go(i, true); }); });
+    function auto(){ clearInterval(timer); if(reduce || paused) return; timer = setInterval(function(){ if(visible) go((idx + 1) % btns.length); }, 2600); }
+    var card = $('.hero-card');
+    card.addEventListener('mouseenter', function(){ clearInterval(timer); });
+    card.addEventListener('mouseleave', auto);
+    if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ visible = es[0].isIntersecting; }).observe(card); }
+    draw(0);
+    setTimeout(function(){ go(0); auto(); }, reduce ? 0 : 900);
+  })();
 
   /* ===== formulario → WhatsApp ===== */
   $('#form').addEventListener('submit', function(e){

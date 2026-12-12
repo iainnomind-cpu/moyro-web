@@ -12,7 +12,7 @@ El sitio se edita desde **Pages CMS** (https://app.pagescms.org): un panel con f
 ## Para el cliente
 
 1. Abrir el correo de invitación de Pages CMS y entrar con **ese mismo correo**.
-2. En el menú, abrir **Contenido del sitio**. Ahí están todas las secciones: Portada, Servicios, Sectores, Cómo trabajamos, Acerca de nosotros, Testimonios, Datos de contacto y Google (SEO).
+2. En el menú, abrir **Contenido del sitio**. Ahí están todas las secciones: Portada, Servicios, Sectores, Cómo trabajamos, Acerca de nosotros, Galería del taller, Clientes, Marcas, Testimonios, Datos de contacto y Google (SEO).
 3. Cambiar lo que se necesite y presionar **Save** (Guardar).
 4. Esperar 1 o 2 minutos y recargar el sitio.
 
@@ -27,7 +27,8 @@ El sitio se edita desde **Pages CMS** (https://app.pagescms.org): un panel con f
 
 - **Teléfonos y WhatsApp:** escribir los 10 dígitos; el sitio les da formato solo.
 - **Horario:** si se deja vacío, no aparece en la página.
-- **Testimonios:** si se borran todos, la sección desaparece.
+- **Testimonios, galería, clientes y marcas:** si se borran todos los elementos, la sección desaparece.
+- **Logos de clientes y marcas:** de preferencia con fondo blanco o transparente.
 - **Tarjetas de servicios y sectores:** se pueden agregar, quitar y reordenar arrastrando; cada una tiene un ícono a elegir.
 - **Párrafos:** en "Acerca de nosotros", una línea en blanco separa párrafos.
 - La **guía de presiones** y la **calculadora** son técnicas y no se editan desde el panel (sus títulos sí).

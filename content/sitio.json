@@ -1,7 +1,7 @@
 {
   "seo": {
     "titulo": "Mangueras y Conexiones MOYRO · Ciudad Guzmán, Jalisco",
-    "descripcion": "Mangueras hidráulicas de baja, mediana, alta y extrema presión, conexiones y reducciones, reparación de gatos hidráulicos y soldadura en aluminio en Ciudad Guzmán, Jalisco."
+    "descripcion": "Mangueras hidráulicas de baja a extrema presión, conexiones, neumática, hidrolavadoras y aire acondicionado; reparación de gatos y soldadura autógena en Ciudad Guzmán, Jalisco."
   },
   "contacto": {
     "whatsapp": "341 118 2581",
@@ -29,35 +29,38 @@
     "titulo": "Mangueras y conexiones para",
     "titulo_resaltado": "cualquier presión",
     "texto": "Vendemos, fabricamos y armamos a la medida mangueras hidráulicas de baja, mediana, alta y extrema presión para los sectores industrial, de la construcción, automotriz y camionero.",
-    "imagen": "/img/hero-mangueras.jpg",
-    "imagen_alt": "Mangueras hidráulicas con conexiones prensadas instaladas en maquinaria pesada",
+    "imagen": "/img/taller-mangueras.jpg",
+    "imagen_alt": "Técnico de MOYRO revisando una manguera hidráulica frente a los carretes del taller",
     "boton": "Cotizar ahora",
     "cifras": [
       {
-        "valor": "450",
-        "texto": "bar de presión máxima de referencia"
+        "valor": "6000",
+        "texto": "PSI de presión máxima de referencia"
       },
       {
         "valor": "¼″ – 2″",
         "texto": "diámetros de manguera"
       },
       {
-        "valor": "4",
-        "texto": "clases de presión"
+        "valor": "26",
+        "texto": "años de experiencia, desde 2000"
       },
       {
         "valor": "4",
-        "texto": "sectores atendidos"
+        "texto": "clases de presión"
       }
     ]
   },
   "cinta": [
     "Manguera extrema, alta, mediana y baja presión",
     "Conexiones y reducciones",
+    "Neumática y conexiones rápidas",
+    "Mangueras para hidrolavadora",
+    "Aire acondicionado",
     "Reparación de gatos hidráulicos",
-    "Soldadura en aluminio",
-    "Ligas y polypacks",
-    "Aceites hidráulicos y para diésel"
+    "Soldadura autógena",
+    "Manómetros",
+    "Aceites y lubricantes"
   ],
   "servicios": {
     "titulo": "Soluciones completas para su sistema hidráulico",
@@ -70,7 +73,7 @@
         "Termoplásticas, de succión y de descarga",
         "Prensado con el dado correcto y revisión antes de entregar"
       ],
-      "imagen": "/img/cilindros.jpg"
+      "imagen": "/img/prensado.jpg"
     },
     "destacado": {
       "titulo": "Conexiones y reducciones",
@@ -86,25 +89,49 @@
     "tarjetas": [
       {
         "titulo": "Reparación de gatos hidráulicos",
-        "texto": "Diagnóstico, cambio de sellos y puesta a punto de gatos y cilindros.",
+        "texto": "Gatos de botella y de patín: diagnóstico, cambio de sellos, empacado de tapas y puesta a punto.",
         "icono": "gato",
         "resaltar": true
       },
       {
-        "titulo": "Soldadura y adaptaciones",
-        "texto": "Soldadura en aluminio y adaptaciones para alta presión. Fabricamos piezas descontinuadas a partir de una muestra.",
+        "titulo": "Soldadura autógena",
+        "texto": "Soldadura autógena en aluminio, níquel con plata y bronce. Adaptaciones para alta presión y piezas a partir de una muestra.",
         "icono": "soldadura",
         "resaltar": false
       },
       {
+        "titulo": "Hidrolavadoras y autolavados",
+        "texto": "Mangueras para hidrolavadora de 1 y 2 mallas, armadas con sus conexiones para autolavados y limpieza industrial.",
+        "icono": "hidrolavadora",
+        "resaltar": false
+      },
+      {
+        "titulo": "Neumática",
+        "texto": "Todo para compresores de aire: mangueras, conexiones rápidas, filtros y conectores.",
+        "icono": "neumatica",
+        "resaltar": false
+      },
+      {
+        "titulo": "Aire acondicionado",
+        "texto": "Mangueras para aire acondicionado automotriz y de maquinaria, armadas a la medida.",
+        "icono": "aire",
+        "resaltar": false
+      },
+      {
+        "titulo": "Manómetros",
+        "texto": "De 0–15 hasta 10,000 PSI, secos y con glicerina, para sistemas de agua y aceite.",
+        "icono": "manometro",
+        "resaltar": false
+      },
+      {
         "titulo": "Ligas y polypacks",
-        "texto": "Sellos, o-rings y polypacks para cilindros, válvulas y conexiones.",
+        "texto": "Sellos, o-rings de nitrilo y vitón y polypacks para cilindros, válvulas y conexiones.",
         "icono": "sello",
         "resaltar": false
       },
       {
-        "titulo": "Aceites",
-        "texto": "Aceite hidráulico ISO 32, 46 y 68, y para motor diésel 15W-40, en litro, cubeta y tambo.",
+        "titulo": "Aceites y lubricantes",
+        "texto": "Aceite hidráulico y para motor diésel, anticongelante, líquido de frenos y grasas.",
         "icono": "aceite",
         "resaltar": false
       }
@@ -142,6 +169,11 @@
         "titulo": "Camionero",
         "texto": "Tractocamiones, volteos, cajas de carga y equipo agrícola.",
         "icono": "camion"
+      },
+      {
+        "titulo": "Agrícola",
+        "texto": "Tractores, invernaderos, granjas, aspersoras y equipo de riego.",
+        "icono": "agricola"
       }
     ]
   },
@@ -170,12 +202,12 @@
   "nosotros": {
     "titulo": "Experiencia que resuelve a cualquier presión",
     "destacado": "Nuestra experiencia en ventas, adaptaciones y soluciones personalizadas nos permite atender cualquier necesidad, sin importar la presión requerida.",
-    "texto": "Somos una empresa especializada en la venta, fabricación y soluciones integrales para sistemas hidráulicos. Nuestro objetivo es ofrecer siempre la mejor solución adaptada a cada necesidad, para que nuestros clientes obtengan lo mejor en seguridad y eficiencia.",
-    "imagen": "/img/maquinaria.jpg",
-    "imagen_alt": "Tractor de oruga trabajando en un terreno del sur de Jalisco",
+    "texto": "Somos una empresa 100% mexicana, fundada el 17 de junio de 2000 en Ciudad Guzmán, Jalisco. Nos especializamos en la venta, fabricación y soluciones integrales para sistemas hidráulicos y neumáticos, con productos de marcas reconocidas en el mercado.\n\nNuestro objetivo es ofrecer siempre la mejor solución adaptada a cada necesidad, para que nuestros clientes obtengan lo mejor en seguridad y eficiencia.",
+    "imagen": "/img/equipo-moyro.jpg",
+    "imagen_alt": "Dos integrantes del equipo de MOYRO revisando una conexión en el mostrador",
     "etiquetas": [
-      "Ciudad Guzmán, Jalisco",
-      "Servicio a maquinaria pesada"
+      "Desde el año 2000",
+      "Ciudad Guzmán, Jalisco"
     ],
     "valores": [
       {
@@ -195,6 +227,44 @@
       }
     ]
   },
+  "galeria": {
+    "titulo": "Así trabajamos en el taller",
+    "intro": "Armamos, soldamos y reparamos aquí mismo, en Ciudad Guzmán.",
+    "fotos": [
+      {
+        "imagen": "/img/aceite.jpg",
+        "alt": "Llenado de aceite hidráulico en el taller"
+      },
+      {
+        "imagen": "/img/asesoria.jpg",
+        "alt": "Técnico de MOYRO revisando una terminal de manguera"
+      },
+      {
+        "imagen": "/img/soldadura-autogena.jpg",
+        "alt": "Soldadura autógena en el taller de MOYRO"
+      },
+      {
+        "imagen": "/img/reparacion-cilindro.jpg",
+        "alt": "Reparación de un cilindro hidráulico en la prensa de banco"
+      },
+      {
+        "imagen": "/img/atencion.jpg",
+        "alt": "Atención en el mostrador de MOYRO"
+      },
+      {
+        "imagen": "/img/manguera-armada.jpg",
+        "alt": "Manguera hidráulica recién armada"
+      },
+      {
+        "imagen": "/img/gato-hidraulico.jpg",
+        "alt": "Ajuste de una pieza en la prensa del taller"
+      },
+      {
+        "imagen": "/img/entrega-pieza.jpg",
+        "alt": "Entrega de una conexión a un cliente"
+      }
+    ]
+  },
   "testimonios": {
     "titulo": "Lo que dicen nuestros clientes",
     "lista": [
@@ -208,16 +278,183 @@
       }
     ]
   },
+  "clientes": {
+    "titulo": "Empresas que confían en nosotros",
+    "lista": [
+      {
+        "nombre": "Aceitera Mevi",
+        "logo": "/img/clientes/aceitera-mevi.png"
+      },
+      {
+        "nombre": "Agro Gonzámex",
+        "logo": "/img/clientes/agro-gonzamex.png"
+      },
+      {
+        "nombre": "Agtrac",
+        "logo": "/img/clientes/agtrac.png"
+      },
+      {
+        "nombre": "Berrymex",
+        "logo": "/img/clientes/berrymex.png"
+      },
+      {
+        "nombre": "Construcarr",
+        "logo": "/img/clientes/construcarr.png"
+      },
+      {
+        "nombre": "Global Gas",
+        "logo": "/img/clientes/coragas.png"
+      },
+      {
+        "nombre": "Deliseos",
+        "logo": "/img/clientes/deliseos.png"
+      },
+      {
+        "nombre": "Faesa",
+        "logo": "/img/clientes/faesa.png"
+      },
+      {
+        "nombre": "GAGA Maquinaria Pesada",
+        "logo": "/img/clientes/gaga.png"
+      },
+      {
+        "nombre": "Grupo Tomza",
+        "logo": "/img/clientes/gas-vulcano.png"
+      },
+      {
+        "nombre": "Membranas Los Volcanes",
+        "logo": "/img/clientes/geosinteticos.png"
+      },
+      {
+        "nombre": "Grupo Motormexa",
+        "logo": "/img/clientes/gpo-motormexa.png"
+      },
+      {
+        "nombre": "Grupo Nitro",
+        "logo": "/img/clientes/grupo-nitro.png"
+      },
+      {
+        "nombre": "Hortifrut",
+        "logo": "/img/clientes/hortifrut-aba.png"
+      },
+      {
+        "nombre": "Iagros",
+        "logo": "/img/clientes/iagros.png"
+      },
+      {
+        "nombre": "Industrial Garmisa",
+        "logo": "/img/clientes/industrial-garmisa.png"
+      },
+      {
+        "nombre": "Industrias Cualhi",
+        "logo": "/img/clientes/industrias-cualhi.png"
+      },
+      {
+        "nombre": "Magodi",
+        "logo": "/img/clientes/magodi.png"
+      },
+      {
+        "nombre": "Magus (John Deere)",
+        "logo": "/img/clientes/magus.png"
+      },
+      {
+        "nombre": "Mevi",
+        "logo": "/img/clientes/mevi-aguacates-de-calidad.png"
+      },
+      {
+        "nombre": "Moebsa",
+        "logo": "/img/clientes/moebsa.png"
+      },
+      {
+        "nombre": "Municipio de Zapotlán el Grande",
+        "logo": "/img/clientes/mpio-zapotl-n-el-grande-jal.png"
+      },
+      {
+        "nombre": "M&R Occidente",
+        "logo": "/img/clientes/mr.png"
+      },
+      {
+        "nombre": "Nitro Drill",
+        "logo": "/img/clientes/nitro-drill.png"
+      },
+      {
+        "nombre": "Novasem",
+        "logo": "/img/clientes/novasem.png"
+      },
+      {
+        "nombre": "Pexza",
+        "logo": "/img/clientes/pexa.png"
+      },
+      {
+        "nombre": "Produp Pialla",
+        "logo": "/img/clientes/pialla.png"
+      },
+      {
+        "nombre": "Robledo Maquinaria Agrícola",
+        "logo": "/img/clientes/robledo.png"
+      },
+      {
+        "nombre": "SAPAZA",
+        "logo": "/img/clientes/sapaza.png"
+      }
+    ]
+  },
+  "marcas": {
+    "titulo": "Marcas que manejamos",
+    "intro": "Trabajamos con productos de marcas reconocidas en el mercado hidráulico.",
+    "lista": [
+      {
+        "nombre": "APS",
+        "logo": "/img/marcas/aps-todo-de-empaques.png"
+      },
+      {
+        "nombre": "Bardahl",
+        "logo": "/img/marcas/bardahl.png"
+      },
+      {
+        "nombre": "Dixon",
+        "logo": "/img/marcas/dicson.png"
+      },
+      {
+        "nombre": "Gates",
+        "logo": "/img/marcas/gates.png"
+      },
+      {
+        "nombre": "Hi-Flex",
+        "logo": "/img/marcas/hi-flex-mangueras.png"
+      },
+      {
+        "nombre": "Ideal",
+        "logo": "/img/marcas/ideal.png"
+      },
+      {
+        "nombre": "Mikel's",
+        "logo": "/img/marcas/inyectores-mikes.png"
+      },
+      {
+        "nombre": "Loctite",
+        "logo": "/img/marcas/pegamento-loctite.png"
+      },
+      {
+        "nombre": "WD-40",
+        "logo": "/img/marcas/wd40-company.png"
+      }
+    ]
+  },
   "contacto_seccion": {
     "titulo": "Cotice su manguera hoy",
     "intro": "Escríbanos por WhatsApp con una foto de la pieza o sus medidas, o llámenos. Le respondemos con la solución y el precio.",
     "opciones_formulario": [
       "Mangueras y conexiones",
       "Fabricación de un ensamble a la medida",
+      "Neumática y conexiones rápidas",
+      "Manguera para hidrolavadora",
+      "Manguera de aire acondicionado",
       "Reparación de gato hidráulico",
-      "Soldadura en aluminio o adaptación",
+      "Soldadura autógena o adaptación",
+      "Manómetros",
       "Ligas y polypacks",
-      "Aceites"
+      "Aceites y lubricantes"
     ]
   }
 }

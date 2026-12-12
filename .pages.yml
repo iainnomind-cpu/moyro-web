@@ -93,6 +93,10 @@ content:
                     - { value: calidad, label: Escudo (calidad) }
                     - { value: servicio, label: Personas (servicio) }
                     - { value: reloj, label: Reloj }
+                    - { value: hidrolavadora, label: Hidrolavadora }
+                    - { value: neumatica, label: Compresor (neumática) }
+                    - { value: aire, label: Copo de nieve (aire acondicionado) }
+                    - { value: manometro, label: Manómetro }
               - { name: resaltar, label: Resaltar en naranja, type: boolean }
 
       - name: presiones
@@ -181,6 +185,57 @@ content:
                     - { value: calidad, label: Escudo (calidad) }
                     - { value: servicio, label: Personas (servicio) }
                     - { value: reloj, label: Reloj }
+                    - { value: hidrolavadora, label: Hidrolavadora }
+                    - { value: neumatica, label: Compresor (neumática) }
+                    - { value: aire, label: Copo de nieve (aire acondicionado) }
+                    - { value: manometro, label: Manómetro }
+
+      - name: galeria
+        label: Galería del taller
+        type: object
+        description: Si no hay fotos, la sección no aparece. La primera foto sale más grande.
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: intro, label: Introducción, type: text }
+          - name: fotos
+            label: Fotos
+            type: object
+            list: { collapsible: { collapsed: true, summary: '{alt}' } }
+            fields:
+              - { name: imagen, label: Foto, type: image }
+              - { name: alt, label: Descripción de la foto, type: string }
+
+      - name: clientes
+        label: Clientes (logos)
+        type: object
+        description: Se muestran en una cinta que se desplaza. Si la lista queda vacía, la sección no aparece.
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - name: lista
+            label: Clientes
+            type: object
+            description: Logo de preferencia con fondo blanco o transparente.
+            list: { collapsible: { collapsed: true, summary: '{nombre}' } }
+            fields:
+              - { name: nombre, label: Nombre, type: string }
+              - { name: logo, label: Logo, type: image }
+
+      - name: marcas
+        label: Marcas que manejamos
+        type: object
+        description: Si la lista queda vacía, la sección no aparece.
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: intro, label: Introducción, type: text }
+          - name: lista
+            label: Marcas
+            type: object
+            description: Logo de preferencia con fondo blanco o transparente.
+            list: { collapsible: { collapsed: true, summary: '{nombre}' } }
+            fields:
+              - { name: nombre, label: Nombre, type: string }
+              - { name: logo, label: Logo, type: image }
+
 
       - name: testimonios
         label: Testimonios
