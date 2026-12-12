@@ -69,6 +69,7 @@ content:
               - { name: puntos, label: Puntos, type: string, list: true }
               - { name: imagen, label: Foto, type: image }
               - { name: imagen_alt, label: Descripción de la foto, type: string }
+              - { name: etiqueta, label: Etiqueta sobre la foto (opcional), type: string }
           - name: tarjetas
             label: Tarjetas pequeñas
             type: object

@@ -154,9 +154,21 @@ section{scroll-margin-top:78px}
 .c-hose .levels{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .c-hose .levels span{padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.3);font-size:13.5px;font-weight:600}
 .c-fit{grid-column:span 2;background:var(--white)}
-.c-fit .ph{margin:-6px -6px 4px;border-radius:14px;overflow:hidden;background:#fff}
-.c-fit .ph img{width:100%;height:auto;transition:transform .8s var(--ease)}
-.c-fit:hover .ph img{transform:scale(1.05) rotate(-1deg)}
+.c-fit .ph{position:relative;margin:-6px -6px 6px;border-radius:16px;overflow:hidden;aspect-ratio:4/3;display:grid;place-items:center;isolation:isolate;
+  background:radial-gradient(circle at 50% 52%,#fff 0 28%,rgba(255,255,255,0) 60%),
+  linear-gradient(rgba(12,132,111,.10) 1px,transparent 1px) 0 0/22px 22px,
+  linear-gradient(90deg,rgba(12,132,111,.10) 1px,transparent 1px) 0 0/22px 22px,
+  linear-gradient(160deg,#EEF7F5 0%,#CFE8E2 100%)}
+.c-fit .ph::before{content:"";position:absolute;width:74%;aspect-ratio:1;border-radius:50%;border:2px dashed rgba(255,67,22,.4);z-index:-1;animation:spin 50s linear infinite}
+.c-fit .ph::after{content:"";position:absolute;left:16%;right:16%;bottom:8%;height:14%;background:radial-gradient(ellipse at center,rgba(6,50,44,.32),transparent 70%);z-index:-1}
+.c-fit .ph picture{display:contents}
+.c-fit .ph img{max-width:84%;max-height:84%;width:auto;height:auto;object-fit:contain;mix-blend-mode:multiply;transition:transform .8s var(--ease)}
+.c-fit:hover .ph img{transform:translateY(-6px) scale(1.04)}
+.ph-frame{position:absolute;inset:12px;pointer-events:none}
+.ph-frame::before,.ph-frame::after{content:"";position:absolute;width:22px;height:22px;border:3px solid var(--orange)}
+.ph-frame::before{top:0;left:0;border-right:0;border-bottom:0;border-top-left-radius:6px}
+.ph-frame::after{right:0;bottom:0;border-left:0;border-top:0;border-bottom-right-radius:6px}
+.ph-tag{position:absolute;right:12px;top:12px;padding:5px 10px;border-radius:999px;background:var(--teal-900);color:#fff;font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
 .bento-sm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:16px}
 .c-orange{background:var(--orange);color:#fff;border-color:transparent}
 .c-orange .ic{background:rgba(255,255,255,.2);color:#fff}
@@ -165,7 +177,7 @@ section{scroll-margin-top:78px}
 .horario svg{width:22px;height:22px;flex:none;margin-top:2px}
 .horario p{white-space:pre-line}
 blockquote footer{margin-top:12px;font-weight:600;font-size:15px;opacity:.9}
-@media (max-width:1000px){.bento{grid-template-columns:repeat(2,1fr)}.c-hose,.c-fit{grid-column:span 2}.c-fit .ph{max-width:420px}}
+@media (max-width:1000px){.bento{grid-template-columns:repeat(2,1fr)}.c-hose,.c-fit{grid-column:span 2}.c-fit .ph{aspect-ratio:16/9}}
 @media (max-width:640px){.bento{grid-template-columns:minmax(0,1fr)}.c-hose,.c-fit{grid-column:auto}.c-hose{min-height:560px}}
 
 /* ---------- clases de presión ---------- */

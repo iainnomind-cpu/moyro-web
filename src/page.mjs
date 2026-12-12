@@ -127,7 +127,7 @@ ${ticker ? `<div class="ticker" aria-hidden="true"><div class="ticker-track">${t
         </div>
       </article>` : ''}
       ${sv.destacado ? `<article class="card c-fit reveal" style="--d:.08s">
-        ${sv.destacado.imagen ? `<div class="ph">${pic(sv.destacado.imagen, { alt: sv.destacado.imagen_alt, sizes: '(max-width:1000px) 100vw, 33vw' }).html}</div>` : ''}
+        ${sv.destacado.imagen ? `<div class="ph">${pic(sv.destacado.imagen, { alt: sv.destacado.imagen_alt, sizes: '(max-width:1000px) 100vw, 33vw' }).html}<span class="ph-frame" aria-hidden="true"></span>${sv.destacado.etiqueta ? `<span class="ph-tag">${e(sv.destacado.etiqueta)}</span>` : ''}</div>` : ''}
         <div class="ic">${icon('conexion')}</div>
         <h3>${e(sv.destacado.titulo)}</h3>
         <p>${e(sv.destacado.texto)}</p>

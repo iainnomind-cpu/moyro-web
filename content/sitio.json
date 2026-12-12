@@ -7,8 +7,14 @@
     "whatsapp": "341 118 2581",
     "mensaje_whatsapp": "Hola MOYRO, quiero cotizar una manguera",
     "telefonos": [
-      { "numero": "341 413 6178", "etiqueta": "Teléfono fijo" },
-      { "numero": "341 410 8534", "etiqueta": "Teléfono fijo" }
+      {
+        "numero": "341 413 6178",
+        "etiqueta": "Teléfono fijo"
+      },
+      {
+        "numero": "341 410 8534",
+        "etiqueta": "Teléfono fijo"
+      }
     ],
     "correo": "mangueras.moyro@hotmail.com",
     "direccion": "Calz. Madero y Carranza #374",
@@ -27,10 +33,22 @@
     "imagen_alt": "Mangueras hidráulicas con conexiones prensadas instaladas en maquinaria pesada",
     "boton": "Cotizar ahora",
     "cifras": [
-      { "valor": "450", "texto": "bar de presión máxima de referencia" },
-      { "valor": "¼″ – 2″", "texto": "diámetros de manguera" },
-      { "valor": "4", "texto": "clases de presión" },
-      { "valor": "4", "texto": "sectores atendidos" }
+      {
+        "valor": "450",
+        "texto": "bar de presión máxima de referencia"
+      },
+      {
+        "valor": "¼″ – 2″",
+        "texto": "diámetros de manguera"
+      },
+      {
+        "valor": "4",
+        "texto": "clases de presión"
+      },
+      {
+        "valor": "4",
+        "texto": "sectores atendidos"
+      }
     ]
   },
   "cinta": [
@@ -57,15 +75,39 @@
     "destacado": {
       "titulo": "Conexiones y reducciones",
       "texto": "Terminales, adaptadores, niples y reducciones en roscas americanas y europeas.",
-      "puntos": ["JIC, NPT, BSP, ORFS y brida SAE", "Conversión entre roscas"],
+      "puntos": [
+        "JIC, NPT, BSP, ORFS y brida SAE",
+        "Conversión entre roscas"
+      ],
       "imagen": "/img/conexiones.jpg",
-      "imagen_alt": "Conexiones hidráulicas de acero y latón: codos, rectas y tuercas giratorias"
+      "imagen_alt": "Conexiones hidráulicas de acero y latón: codos, rectas y tuercas giratorias",
+      "etiqueta": "Acero y latón"
     },
     "tarjetas": [
-      { "titulo": "Reparación de gatos hidráulicos", "texto": "Diagnóstico, cambio de sellos y puesta a punto de gatos y cilindros.", "icono": "gato", "resaltar": true },
-      { "titulo": "Soldadura y adaptaciones", "texto": "Soldadura en aluminio y adaptaciones para alta presión. Fabricamos piezas descontinuadas a partir de una muestra.", "icono": "soldadura", "resaltar": false },
-      { "titulo": "Ligas y polypacks", "texto": "Sellos, o-rings y polypacks para cilindros, válvulas y conexiones.", "icono": "sello", "resaltar": false },
-      { "titulo": "Aceites", "texto": "Aceite hidráulico ISO 32, 46 y 68, y para motor diésel 15W-40, en litro, cubeta y tambo.", "icono": "aceite", "resaltar": false }
+      {
+        "titulo": "Reparación de gatos hidráulicos",
+        "texto": "Diagnóstico, cambio de sellos y puesta a punto de gatos y cilindros.",
+        "icono": "gato",
+        "resaltar": true
+      },
+      {
+        "titulo": "Soldadura y adaptaciones",
+        "texto": "Soldadura en aluminio y adaptaciones para alta presión. Fabricamos piezas descontinuadas a partir de una muestra.",
+        "icono": "soldadura",
+        "resaltar": false
+      },
+      {
+        "titulo": "Ligas y polypacks",
+        "texto": "Sellos, o-rings y polypacks para cilindros, válvulas y conexiones.",
+        "icono": "sello",
+        "resaltar": false
+      },
+      {
+        "titulo": "Aceites",
+        "texto": "Aceite hidráulico ISO 32, 46 y 68, y para motor diésel 15W-40, en litro, cubeta y tambo.",
+        "icono": "aceite",
+        "resaltar": false
+      }
     ]
   },
   "presiones": {
@@ -81,20 +123,48 @@
     "intro": "Atendemos con mangueras y conexiones de cualquier presión a la maquinaria que trabaja todos los días en el sur de Jalisco.",
     "imagen": "/img/maquinaria.jpg",
     "lista": [
-      { "titulo": "Industrial", "texto": "Prensas, inyectoras, centrales hidráulicas y líneas de producción.", "icono": "industrial" },
-      { "titulo": "Construcción", "texto": "Retroexcavadoras, tractores de oruga, grúas y maquinaria de obra.", "icono": "construccion" },
-      { "titulo": "Automotriz", "texto": "Talleres, dirección hidráulica, frenos y gatos de servicio.", "icono": "automotriz" },
-      { "titulo": "Camionero", "texto": "Tractocamiones, volteos, cajas de carga y equipo agrícola.", "icono": "camion" }
+      {
+        "titulo": "Industrial",
+        "texto": "Prensas, inyectoras, centrales hidráulicas y líneas de producción.",
+        "icono": "industrial"
+      },
+      {
+        "titulo": "Construcción",
+        "texto": "Retroexcavadoras, tractores de oruga, grúas y maquinaria de obra.",
+        "icono": "construccion"
+      },
+      {
+        "titulo": "Automotriz",
+        "texto": "Talleres, dirección hidráulica, frenos y gatos de servicio.",
+        "icono": "automotriz"
+      },
+      {
+        "titulo": "Camionero",
+        "texto": "Tractocamiones, volteos, cajas de carga y equipo agrícola.",
+        "icono": "camion"
+      }
     ]
   },
   "proceso": {
     "titulo": "De la pieza dañada a la manguera nueva",
     "intro": "Traiga la manguera vieja o mándenos una foto: identificamos la medida, la presión y la conexión correctas.",
     "pasos": [
-      { "titulo": "Identificamos", "texto": "Revisamos la pieza original o sus medidas: diámetro, presión y tipo de rosca." },
-      { "titulo": "Cortamos", "texto": "Elegimos la manguera de la clase de presión correcta y la cortamos al largo exacto." },
-      { "titulo": "Prensamos", "texto": "Armamos las terminales y las prensamos con el dado indicado para esa manguera." },
-      { "titulo": "Revisamos", "texto": "Verificamos el ensamble antes de entregarlo, listo para instalar en su equipo." }
+      {
+        "titulo": "Identificamos",
+        "texto": "Revisamos la pieza original o sus medidas: diámetro, presión y tipo de rosca."
+      },
+      {
+        "titulo": "Cortamos",
+        "texto": "Elegimos la manguera de la clase de presión correcta y la cortamos al largo exacto."
+      },
+      {
+        "titulo": "Prensamos",
+        "texto": "Armamos las terminales y las prensamos con el dado indicado para esa manguera."
+      },
+      {
+        "titulo": "Revisamos",
+        "texto": "Verificamos el ensamble antes de entregarlo, listo para instalar en su equipo."
+      }
     ]
   },
   "nosotros": {
@@ -103,18 +173,39 @@
     "texto": "Somos una empresa especializada en la venta, fabricación y soluciones integrales para sistemas hidráulicos. Nuestro objetivo es ofrecer siempre la mejor solución adaptada a cada necesidad, para que nuestros clientes obtengan lo mejor en seguridad y eficiencia.",
     "imagen": "/img/maquinaria.jpg",
     "imagen_alt": "Tractor de oruga trabajando en un terreno del sur de Jalisco",
-    "etiquetas": ["Ciudad Guzmán, Jalisco", "Servicio a maquinaria pesada"],
+    "etiquetas": [
+      "Ciudad Guzmán, Jalisco",
+      "Servicio a maquinaria pesada"
+    ],
     "valores": [
-      { "titulo": "Servicio", "texto": "Le asesoramos y le ayudamos a identificar la pieza correcta.", "icono": "servicio" },
-      { "titulo": "Soluciones", "texto": "Adaptamos cada ensamble al equipo y a su presión de trabajo.", "icono": "herramienta" },
-      { "titulo": "Calidad", "texto": "Solo productos que cumplen las normas de cada operación.", "icono": "calidad" }
+      {
+        "titulo": "Servicio",
+        "texto": "Le asesoramos y le ayudamos a identificar la pieza correcta.",
+        "icono": "servicio"
+      },
+      {
+        "titulo": "Soluciones",
+        "texto": "Adaptamos cada ensamble al equipo y a su presión de trabajo.",
+        "icono": "herramienta"
+      },
+      {
+        "titulo": "Calidad",
+        "texto": "Solo productos que cumplen las normas de cada operación.",
+        "icono": "calidad"
+      }
     ]
   },
   "testimonios": {
     "titulo": "Lo que dicen nuestros clientes",
     "lista": [
-      { "texto": "¡Excelente servicio y productos de alta calidad! La solución perfecta para mis necesidades hidráulicas.", "autor": "" },
-      { "texto": "Gran variedad de mangueras y conexiones. Servicio al cliente excepcional. ¡Muy recomendable!", "autor": "" }
+      {
+        "texto": "¡Excelente servicio y productos de alta calidad! La solución perfecta para mis necesidades hidráulicas.",
+        "autor": ""
+      },
+      {
+        "texto": "Gran variedad de mangueras y conexiones. Servicio al cliente excepcional. ¡Muy recomendable!",
+        "autor": ""
+      }
     ]
   },
   "contacto_seccion": {
