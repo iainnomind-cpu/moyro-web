@@ -1,0 +1,132 @@
+{
+  "seo": {
+    "titulo": "Mangueras y Conexiones MOYRO · Ciudad Guzmán, Jalisco",
+    "descripcion": "Mangueras hidráulicas de baja, mediana, alta y extrema presión, conexiones y reducciones, reparación de gatos hidráulicos y soldadura en aluminio en Ciudad Guzmán, Jalisco."
+  },
+  "contacto": {
+    "whatsapp": "341 118 2581",
+    "mensaje_whatsapp": "Hola MOYRO, quiero cotizar una manguera",
+    "telefonos": [
+      { "numero": "341 413 6178", "etiqueta": "Teléfono fijo" },
+      { "numero": "341 410 8534", "etiqueta": "Teléfono fijo" }
+    ],
+    "correo": "mangueras.moyro@hotmail.com",
+    "direccion": "Calz. Madero y Carranza #374",
+    "ciudad": "Ciudad Guzmán, Jalisco",
+    "horario": "",
+    "facebook": "https://www.facebook.com/ManguerasMoyro",
+    "x": "https://x.com/ManguerasMoyro",
+    "instagram": ""
+  },
+  "inicio": {
+    "etiqueta": "Ciudad Guzmán, Jalisco",
+    "titulo": "Mangueras y conexiones para",
+    "titulo_resaltado": "cualquier presión",
+    "texto": "Vendemos, fabricamos y armamos a la medida mangueras hidráulicas de baja, mediana, alta y extrema presión para los sectores industrial, de la construcción, automotriz y camionero.",
+    "imagen": "/img/hero-mangueras.jpg",
+    "imagen_alt": "Mangueras hidráulicas con conexiones prensadas instaladas en maquinaria pesada",
+    "boton": "Cotizar ahora",
+    "cifras": [
+      { "valor": "450", "texto": "bar de presión máxima de referencia" },
+      { "valor": "¼″ – 2″", "texto": "diámetros de manguera" },
+      { "valor": "4", "texto": "clases de presión" },
+      { "valor": "4", "texto": "sectores atendidos" }
+    ]
+  },
+  "cinta": [
+    "Manguera extrema, alta, mediana y baja presión",
+    "Conexiones y reducciones",
+    "Reparación de gatos hidráulicos",
+    "Soldadura en aluminio",
+    "Ligas y polypacks",
+    "Aceites hidráulicos y para diésel"
+  ],
+  "servicios": {
+    "titulo": "Soluciones completas para su sistema hidráulico",
+    "intro": "Desde una línea de retorno hasta un circuito de presión extrema: vendemos, armamos, adaptamos y reparamos para que su equipo vuelva a trabajar cuanto antes.",
+    "principal": {
+      "titulo": "Mangueras hidráulicas a la medida",
+      "texto": "Cortamos, armamos y prensamos cada ensamble con la terminal y el largo exactos que su equipo requiere, tomando como referencia la pieza original o sus medidas.",
+      "puntos": [
+        "Mangueras de 1 y 2 mallas de acero, de 4 y 6 espirales",
+        "Termoplásticas, de succión y de descarga",
+        "Prensado con el dado correcto y revisión antes de entregar"
+      ],
+      "imagen": "/img/cilindros.jpg"
+    },
+    "destacado": {
+      "titulo": "Conexiones y reducciones",
+      "texto": "Terminales, adaptadores, niples y reducciones en roscas americanas y europeas.",
+      "puntos": ["JIC, NPT, BSP, ORFS y brida SAE", "Conversión entre roscas"],
+      "imagen": "/img/conexiones.jpg",
+      "imagen_alt": "Conexiones hidráulicas de acero y latón: codos, rectas y tuercas giratorias"
+    },
+    "tarjetas": [
+      { "titulo": "Reparación de gatos hidráulicos", "texto": "Diagnóstico, cambio de sellos y puesta a punto de gatos y cilindros.", "icono": "gato", "resaltar": true },
+      { "titulo": "Soldadura y adaptaciones", "texto": "Soldadura en aluminio y adaptaciones para alta presión. Fabricamos piezas descontinuadas a partir de una muestra.", "icono": "soldadura", "resaltar": false },
+      { "titulo": "Ligas y polypacks", "texto": "Sellos, o-rings y polypacks para cilindros, válvulas y conexiones.", "icono": "sello", "resaltar": false },
+      { "titulo": "Aceites", "texto": "Aceite hidráulico ISO 32, 46 y 68, y para motor diésel 15W-40, en litro, cubeta y tambo.", "icono": "aceite", "resaltar": false }
+    ]
+  },
+  "presiones": {
+    "titulo": "Por dentro de cada manguera",
+    "intro": "Lo que define cuánta presión aguanta una manguera es su refuerzo. Elija una clase y vea cómo cambia su construcción."
+  },
+  "calculadora": {
+    "titulo": "Calcule su manguera",
+    "intro": "Una guía rápida para saber qué manguera resiste la presión de su equipo, qué diámetro necesita según el caudal y cómo convertir unidades."
+  },
+  "sectores": {
+    "titulo": "Mantenemos en movimiento a su equipo",
+    "intro": "Atendemos con mangueras y conexiones de cualquier presión a la maquinaria que trabaja todos los días en el sur de Jalisco.",
+    "imagen": "/img/maquinaria.jpg",
+    "lista": [
+      { "titulo": "Industrial", "texto": "Prensas, inyectoras, centrales hidráulicas y líneas de producción.", "icono": "industrial" },
+      { "titulo": "Construcción", "texto": "Retroexcavadoras, tractores de oruga, grúas y maquinaria de obra.", "icono": "construccion" },
+      { "titulo": "Automotriz", "texto": "Talleres, dirección hidráulica, frenos y gatos de servicio.", "icono": "automotriz" },
+      { "titulo": "Camionero", "texto": "Tractocamiones, volteos, cajas de carga y equipo agrícola.", "icono": "camion" }
+    ]
+  },
+  "proceso": {
+    "titulo": "De la pieza dañada a la manguera nueva",
+    "intro": "Traiga la manguera vieja o mándenos una foto: identificamos la medida, la presión y la conexión correctas.",
+    "pasos": [
+      { "titulo": "Identificamos", "texto": "Revisamos la pieza original o sus medidas: diámetro, presión y tipo de rosca." },
+      { "titulo": "Cortamos", "texto": "Elegimos la manguera de la clase de presión correcta y la cortamos al largo exacto." },
+      { "titulo": "Prensamos", "texto": "Armamos las terminales y las prensamos con el dado indicado para esa manguera." },
+      { "titulo": "Revisamos", "texto": "Verificamos el ensamble antes de entregarlo, listo para instalar en su equipo." }
+    ]
+  },
+  "nosotros": {
+    "titulo": "Experiencia que resuelve a cualquier presión",
+    "destacado": "Nuestra experiencia en ventas, adaptaciones y soluciones personalizadas nos permite atender cualquier necesidad, sin importar la presión requerida.",
+    "texto": "Somos una empresa especializada en la venta, fabricación y soluciones integrales para sistemas hidráulicos. Nuestro objetivo es ofrecer siempre la mejor solución adaptada a cada necesidad, para que nuestros clientes obtengan lo mejor en seguridad y eficiencia.",
+    "imagen": "/img/maquinaria.jpg",
+    "imagen_alt": "Tractor de oruga trabajando en un terreno del sur de Jalisco",
+    "etiquetas": ["Ciudad Guzmán, Jalisco", "Servicio a maquinaria pesada"],
+    "valores": [
+      { "titulo": "Servicio", "texto": "Le asesoramos y le ayudamos a identificar la pieza correcta.", "icono": "servicio" },
+      { "titulo": "Soluciones", "texto": "Adaptamos cada ensamble al equipo y a su presión de trabajo.", "icono": "herramienta" },
+      { "titulo": "Calidad", "texto": "Solo productos que cumplen las normas de cada operación.", "icono": "calidad" }
+    ]
+  },
+  "testimonios": {
+    "titulo": "Lo que dicen nuestros clientes",
+    "lista": [
+      { "texto": "¡Excelente servicio y productos de alta calidad! La solución perfecta para mis necesidades hidráulicas.", "autor": "" },
+      { "texto": "Gran variedad de mangueras y conexiones. Servicio al cliente excepcional. ¡Muy recomendable!", "autor": "" }
+    ]
+  },
+  "contacto_seccion": {
+    "titulo": "Cotice su manguera hoy",
+    "intro": "Escríbanos por WhatsApp con una foto de la pieza o sus medidas, o llámenos. Le respondemos con la solución y el precio.",
+    "opciones_formulario": [
+      "Mangueras y conexiones",
+      "Fabricación de un ensamble a la medida",
+      "Reparación de gato hidráulico",
+      "Soldadura en aluminio o adaptación",
+      "Ligas y polypacks",
+      "Aceites"
+    ]
+  }
+}

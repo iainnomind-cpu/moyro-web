@@ -1,0 +1,44 @@
+<div class="cls">
+      <div class="reveal">
+        <div class="tabs" role="tablist" aria-label="Clases de presión">
+          <button class="tab" role="tab" type="button" id="t-baja" aria-controls="cls-panel" aria-selected="false" data-k="baja">Baja<small>R4 · R6</small></button>
+          <button class="tab" role="tab" type="button" id="t-media" aria-controls="cls-panel" aria-selected="true" data-k="media">Mediana<small>R1AT · 1SN</small></button>
+          <button class="tab" role="tab" type="button" id="t-alta" aria-controls="cls-panel" aria-selected="false" data-k="alta">Alta<small>R2AT · 2SN</small></button>
+          <button class="tab" role="tab" type="button" id="t-extrema" aria-controls="cls-panel" aria-selected="false" data-k="extrema">Extrema<small>4SP · 4SH</small></button>
+        </div>
+        <div class="cls-info swap" id="cls-panel" role="tabpanel" aria-labelledby="t-media">
+          <h3 id="c-title">Presión mediana</h3>
+          <div class="rng" id="c-range"></div>
+          <p id="c-desc"></p>
+          <dl class="spec">
+            <div><dt>Refuerzo</dt><dd id="c-ref"></dd></div>
+            <div><dt>Normas</dt><dd id="c-norm"></dd></div>
+            <div><dt>Usos típicos</dt><dd id="c-use"></dd></div>
+            <div><dt>Diámetros</dt><dd id="c-dia"></dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="cut reveal" style="--d:.15s">
+        <svg viewBox="0 0 500 500" role="img" aria-labelledby="cut-t">
+          <title id="cut-t">Corte transversal de la manguera seleccionada: tubo interior, capas de refuerzo y cubierta exterior</title>
+          <defs>
+            <pattern id="braid" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#9FB1B0"/><path d="M0 0h10M0 5h10" stroke="#D8E2E1" stroke-width="2"/><path d="M0 0v10M5 0v10" stroke="#6E8382" stroke-width="1.2"/></pattern>
+            <pattern id="spiral" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><rect width="8" height="8" fill="#B9C7C6"/><path d="M0 4h8" stroke="#EEF3F3" stroke-width="2.4"/></pattern>
+            <pattern id="textile" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#E6D3A8"/><path d="M0 4h8M4 0v8" stroke="#BFA36A" stroke-width="1.4"/></pattern>
+            <radialGradient id="bore" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#0E2A26"/><stop offset="1" stop-color="#020B0A"/></radialGradient>
+          </defs>
+          <g class="spin"><circle cx="250" cy="250" r="236" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.2" stroke-dasharray="2 8"/></g>
+          <circle cx="250" cy="250" r="200" fill="#1B1F1F" stroke="#000" stroke-width="2"/>
+          <g id="rings"></g>
+          <circle cx="250" cy="250" r="96" fill="#2B2F2F"/>
+          <circle cx="250" cy="250" r="78" fill="url(#bore)"/>
+          <g><path d="M250 196a54 54 0 0 1 0 108" fill="none" stroke="#FF4316" stroke-width="3" stroke-dasharray="6 10" opacity=".85"/><animateTransform attributeName="transform" type="rotate" from="0 250 250" to="360 250 250" dur="4s" repeatCount="indefinite"/></g>
+          <text x="250" y="259" text-anchor="middle" fill="#fff" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="24" letter-spacing="2">ACEITE</text>
+        </svg>
+        <div class="cut-legend" aria-hidden="true">
+          <span><i style="background:#2B2F2F;border:1px solid #556"></i>Tubo interior</span>
+          <span><i id="lg-ref" style="background:#9FB1B0"></i><span id="lg-reft">Malla de acero</span></span>
+          <span><i style="background:#1B1F1F;border:1px solid #556"></i>Cubierta exterior</span>
+        </div>
+      </div>
+    </div>

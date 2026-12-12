@@ -1,0 +1,282 @@
+// Plantilla de la página. Recibe el contenido de content/sitio.json y devuelve el HTML final.
+// Todo el texto que viene del panel pasa por e() para escaparlo.
+
+const e = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const list = (a) => (Array.isArray(a) ? a.filter((x) => x != null && x !== '') : []);
+const digits = (s) => String(s ?? '').replace(/\D/g, '');
+const mx = (s) => { const d = digits(s); return d.length === 10 ? '52' + d : d; };
+const fmtTel = (s) => { const d = digits(s).slice(-10); return d.length === 10 ? `${d.slice(0, 3)} ${d.slice(3, 6)} ${d.slice(6)}` : String(s ?? ''); };
+const paras = (s, cls = '') => String(s ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean).map((p) => `<p class="${cls}">${e(p)}</p>`).join('\n      ');
+const icon = (name, fallback) => `<svg aria-hidden="true"><use href="#i-${e(name || fallback)}"/></svg>`;
+const ICON40 = new Set(['industrial', 'construccion', 'automotriz', 'camion', 'agricola']);
+
+export function render(d, { pic, partials, css, js }) {
+  const c = d.contacto || {};
+  const wa = mx(c.whatsapp);
+  const waLink = (msg) => `https://wa.me/${wa}${msg ? '?text=' + encodeURIComponent(msg) : ''}`;
+  const hero = d.inicio || {};
+  const sv = d.servicios || {};
+  const se = d.sectores || {};
+  const pr = d.proceso || {};
+  const ab = d.nosotros || {};
+  const te = d.testimonios || {};
+  const cs = d.contacto_seccion || {};
+  const pasos = list(pr.pasos);
+  const quotes = list(te.lista).filter((q) => q.texto);
+  const direccion = [c.direccion, c.ciudad].filter(Boolean).join(', ');
+  const mapQ = encodeURIComponent(direccion);
+  const socials = [
+    c.facebook && `<a href="${e(c.facebook)}" target="_blank" rel="noopener" aria-label="Facebook">${icon('fb')}</a>`,
+    c.instagram && `<a href="${e(c.instagram)}" target="_blank" rel="noopener" aria-label="Instagram">${icon('ig')}</a>`,
+    c.x && `<a href="${e(c.x)}" target="_blank" rel="noopener" aria-label="X (Twitter)">${icon('x')}</a>`,
+    wa && `<a href="${waLink()}" target="_blank" rel="noopener" aria-label="WhatsApp">${icon('wa')}</a>`
+  ].filter(Boolean).join('\n          ');
+  const nav = [
+    ['#servicios', 'Servicios'], ['#presiones', 'Presiones'], ['#calculadora', 'Calculadora'], ['#nosotros', 'Nosotros'], ['#contacto', 'Contacto']
+  ];
+  const heroImg = pic(hero.imagen, { alt: hero.imagen_alt, sizes: '100vw', eager: true });
+  const ogImg = pic.url(hero.imagen, 1200);
+  const ticker = list(d.cinta).map((t) => `<span>${e(t)}</span>`).join('');
+
+  return `<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${e(d.seo?.titulo)}</title>
+<meta name="description" content="${e(d.seo?.descripcion)}">
+<link rel="canonical" href="https://moyro.com.mx/">
+<meta name="theme-color" content="#06322C">
+<meta property="og:title" content="${e(d.seo?.titulo)}">
+<meta property="og:description" content="${e(d.seo?.descripcion)}">
+${ogImg ? `<meta property="og:image" content="${e(ogImg)}">` : ''}
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230C846F'/%3E%3Cpath d='M14 12h11l7 14 7-14h11L37 36v16H27V36z' fill='%23FF4316'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+${heroImg.preload}
+<style>
+${css}</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+${partials.icons}
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-in">
+    <a class="logo" href="#inicio" aria-label="Mangueras y Conexiones MOYRO, inicio"><svg viewBox="0 0 250 92" aria-hidden="true"><use href="#logo"/></svg></a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      ${nav.map(([h, t]) => `<a href="${h}">${t}</a>`).join('\n      ')}
+    </nav>
+    <a class="btn btn-primary" href="${waLink(c.mensaje_whatsapp)}" target="_blank" rel="noopener">${icon('wa')}Cotizar por WhatsApp</a>
+    <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="inicio" aria-labelledby="h-hero">
+  <div class="hero-media">${heroImg.html}</div>
+  <div class="wrap">
+    <div class="hero-in">
+      <div>
+        <span class="eyebrow rise" style="--d:.1s">${e(hero.etiqueta)}</span>
+        <h1 id="h-hero" class="rise" style="--d:.2s">${e(hero.titulo)}${hero.titulo_resaltado ? ` <em>${e(hero.titulo_resaltado)}</em>` : ''}</h1>
+        <p class="hero-lead rise" style="--d:.35s">${e(hero.texto)}</p>
+        <div class="hero-cta rise" style="--d:.5s">
+          <a class="btn btn-primary" href="${waLink(c.mensaje_whatsapp)}" target="_blank" rel="noopener">${icon('wa')}${e(hero.boton || 'Cotizar ahora')}</a>
+          <a class="btn btn-ghost" href="#calculadora">Calcular mi manguera${icon('arrow')}</a>
+        </div>
+      </div>
+      <aside class="hero-card rise" style="--d:.6s" aria-labelledby="h-mini">
+        <h2 id="h-mini">Clases de presión <span>bar de trabajo</span></h2>
+        <div class="mini-classes">
+          <div class="mc"><b>Baja</b><div class="bar"><i style="--w:.16;background:var(--z-baja)"></i></div><small>hasta 70</small></div>
+          <div class="mc"><b>Mediana</b><div class="bar"><i style="--w:.47;background:#4FC3A8;transition-delay:.15s"></i></div><small>70 – 210</small></div>
+          <div class="mc"><b>Alta</b><div class="bar"><i style="--w:.78;background:var(--z-alta);transition-delay:.3s"></i></div><small>210 – 350</small></div>
+          <div class="mc"><b>Extrema</b><div class="bar"><i style="--w:1;background:var(--orange);transition-delay:.45s"></i></div><small>350 – 450</small></div>
+        </div>
+        <a href="#presiones">Ver cómo está hecha cada una${icon('arrow')}</a>
+      </aside>
+    </div>
+    ${list(hero.cifras).length ? `<div class="hero-stats rise" style="--d:.75s">
+      ${list(hero.cifras).map((s) => `<div><strong${/^\d+$/.test(String(s.valor).trim()) ? ` data-count="${e(String(s.valor).trim())}"` : ''}>${e(s.valor)}</strong><span>${e(s.texto)}</span></div>`).join('\n      ')}
+    </div>` : ''}
+  </div>
+  <div class="pulse" aria-hidden="true"></div>
+</section>
+
+${ticker ? `<div class="ticker" aria-hidden="true"><div class="ticker-track">${ticker}${ticker}</div></div>` : ''}
+
+<section class="sec services" id="servicios" aria-labelledby="h-serv">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="reveal"><span class="eyebrow">Servicios</span><h2 id="h-serv">${e(sv.titulo)}</h2></div>
+      <p class="reveal" style="--d:.1s">${e(sv.intro)}</p>
+    </div>
+    <div class="bento">
+      ${sv.principal ? `<article class="card c-hose reveal">
+        <div class="photo">${pic(sv.principal.imagen, { alt: '', sizes: '(max-width:1000px) 100vw, 66vw' }).html}</div>
+        <div class="body">
+          <div class="ic">${icon('manguera')}</div>
+          <h3>${e(sv.principal.titulo)}</h3>
+          <p>${e(sv.principal.texto)}</p>
+          ${list(sv.principal.puntos).length ? `<ul>${list(sv.principal.puntos).map((p) => `<li>${e(p)}</li>`).join('')}</ul>` : ''}
+          <div class="levels"><span>Baja</span><span>Mediana</span><span>Alta</span><span>Extrema</span></div>
+        </div>
+      </article>` : ''}
+      ${sv.destacado ? `<article class="card c-fit reveal" style="--d:.08s">
+        ${sv.destacado.imagen ? `<div class="ph">${pic(sv.destacado.imagen, { alt: sv.destacado.imagen_alt, sizes: '(max-width:1000px) 100vw, 33vw' }).html}</div>` : ''}
+        <div class="ic">${icon('conexion')}</div>
+        <h3>${e(sv.destacado.titulo)}</h3>
+        <p>${e(sv.destacado.texto)}</p>
+        ${list(sv.destacado.puntos).length ? `<ul>${list(sv.destacado.puntos).map((p) => `<li>${e(p)}</li>`).join('')}</ul>` : ''}
+      </article>` : ''}
+    </div>
+    <div class="bento-sm">
+      ${list(sv.tarjetas).map((t, i) => `<article class="card${t.resaltar ? ' c-orange' : ''} reveal" style="--d:${(i * 0.08).toFixed(2)}s">
+        <div class="ic">${icon(t.icono, 'manguera')}</div>
+        <h3>${e(t.titulo)}</h3>
+        <p>${e(t.texto)}</p>
+      </article>`).join('\n      ')}
+    </div>
+  </div>
+</section>
+
+<section class="sec classes on-dark" id="presiones" aria-labelledby="h-cls">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="reveal"><span class="eyebrow">Guía de presiones</span><h2 id="h-cls">${e(d.presiones?.titulo)}</h2></div>
+      <p class="reveal" style="--d:.1s">${e(d.presiones?.intro)}</p>
+    </div>
+    ${partials.presiones}
+  </div>
+</section>
+
+<section class="sec" id="calculadora" aria-labelledby="h-calc">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="reveal"><span class="eyebrow">Herramientas</span><h2 id="h-calc">${e(d.calculadora?.titulo)}</h2></div>
+      <p class="reveal" style="--d:.1s">${e(d.calculadora?.intro)}</p>
+    </div>
+    ${partials.calculadora}
+  </div>
+</section>
+
+<section class="sec sectors on-dark" aria-labelledby="h-sec">
+  ${se.imagen ? `<div class="bg" aria-hidden="true">${pic(se.imagen, { alt: '', sizes: '100vw', id: 'parallax' }).html}</div>` : ''}
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="reveal"><span class="eyebrow">Sectores</span><h2 id="h-sec">${e(se.titulo)}</h2></div>
+      <p class="reveal" style="--d:.1s">${e(se.intro)}</p>
+    </div>
+    <div class="sec-grid">
+      ${list(se.lista).map((s, i) => `<article class="sector reveal" style="--d:${(i * 0.08).toFixed(2)}s"><svg viewBox="0 0 ${ICON40.has(s.icono) ? 40 : 24} ${ICON40.has(s.icono) ? 40 : 24}" aria-hidden="true"><use href="#i-${e(s.icono || 'industrial')}"/></svg><h3>${e(s.titulo)}</h3><p>${e(s.texto)}</p></article>`).join('\n      ')}
+    </div>
+  </div>
+</section>
+
+${pasos.length ? `<section class="sec" aria-labelledby="h-proc">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="reveal"><span class="eyebrow">Cómo trabajamos</span><h2 id="h-proc">${e(pr.titulo)}</h2></div>
+      <p class="reveal" style="--d:.1s">${e(pr.intro)}</p>
+    </div>
+    <div class="steps reveal" id="steps" style="--n:${Math.min(pasos.length, 5)}">
+      <div class="fill" aria-hidden="true"></div>
+      ${pasos.map((p, i) => `<div class="step"><div class="num">${i + 1}</div><h3>${e(p.titulo)}</h3><p>${e(p.texto)}</p></div>`).join('\n      ')}
+    </div>
+  </div>
+</section>` : ''}
+
+<section class="sec" id="nosotros" aria-labelledby="h-about"${pasos.length ? ' style="padding-top:0"' : ''}>
+  <div class="wrap about">
+    ${ab.imagen ? `<figure class="about-media reveal">
+      ${pic(ab.imagen, { alt: ab.imagen_alt, sizes: '(max-width:900px) 100vw, 50vw' }).html}
+      ${list(ab.etiquetas).length ? `<figcaption>${list(ab.etiquetas).map((t) => `<span class="tag"><i></i>${e(t)}</span>`).join('')}</figcaption>` : ''}
+    </figure>` : ''}
+    <div>
+      <span class="eyebrow reveal">Acerca de nosotros</span>
+      <h2 id="h-about" class="reveal">${e(ab.titulo)}</h2>
+      ${ab.destacado ? `<p class="lede reveal">${e(ab.destacado)}</p>` : ''}
+      ${paras(ab.texto, 'reveal')}
+      ${list(ab.valores).length ? `<div class="values">
+        ${list(ab.valores).map((v, i) => `<div class="val reveal" style="--d:${(i * 0.08).toFixed(2)}s"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${e(v.icono || 'calidad')}"/></svg><h3>${e(v.titulo)}</h3><p>${e(v.texto)}</p></div>`).join('\n        ')}
+      </div>` : ''}
+    </div>
+  </div>
+</section>
+
+${quotes.length ? `<section class="quotes" aria-labelledby="h-q">
+  <div class="wrap">
+    <h2 id="h-q" class="reveal">${e(te.titulo)}</h2>
+    <div class="qs">
+      ${quotes.map((q, i) => `<blockquote class="reveal" style="--d:${(i * 0.1).toFixed(2)}s">${icon('quote')}<p>${e(q.texto)}</p>${q.autor ? `<footer>— ${e(q.autor)}</footer>` : ''}</blockquote>`).join('\n      ')}
+    </div>
+  </div>
+</section>` : ''}
+
+<section class="sec" id="contacto" aria-labelledby="h-cont">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="reveal"><span class="eyebrow">Contacto</span><h2 id="h-cont">${e(cs.titulo)}</h2></div>
+      <p class="reveal" style="--d:.1s">${e(cs.intro)}</p>
+    </div>
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="c-list">
+          ${wa ? `<a class="c-item wa" href="${waLink()}" target="_blank" rel="noopener"><span class="ic">${icon('wa')}</span><span><strong>${e(fmtTel(c.whatsapp))}</strong><span>WhatsApp</span></span></a>` : ''}
+          ${list(c.telefonos).filter((t) => t.numero).map((t) => `<a class="c-item" href="tel:+${mx(t.numero)}"><span class="ic">${icon('phone')}</span><span><strong>${e(fmtTel(t.numero))}</strong><span>${e(t.etiqueta || 'Teléfono')}</span></span></a>`).join('\n          ')}
+          ${c.correo ? `<a class="c-item" href="mailto:${e(c.correo)}"><span class="ic">${icon('mail')}</span><span><strong>${e(c.correo)}</strong><span>Correo electrónico</span></span></a>` : ''}
+          ${direccion ? `<a class="c-item" href="https://www.google.com/maps/search/?api=1&amp;query=${mapQ}" target="_blank" rel="noopener"><span class="ic">${icon('pin')}</span><span><strong>${e(c.direccion)}</strong><span>${e(c.ciudad)} · Cómo llegar</span></span></a>` : ''}
+        </div>
+        ${c.horario ? `<div class="horario">${icon('reloj')}<div><strong>Horario de atención</strong><p>${e(c.horario)}</p></div></div>` : ''}
+        ${direccion ? `<div class="map"><iframe title="Ubicación en el mapa" src="https://maps.google.com/maps?q=${mapQ}&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>` : ''}
+      </div>
+      <form class="form reveal" id="form" style="--d:.1s" data-wa="${wa}" novalidate>
+        <h3>Envíenos un mensaje</h3>
+        <p>Al enviar se abre WhatsApp con su mensaje listo.</p>
+        <div class="two">
+          <div class="field"><label for="f-name">Nombre</label><input class="inp" id="f-name" name="name" autocomplete="name" required placeholder="Su nombre"></div>
+          <div class="field"><label for="f-tel">Teléfono</label><input class="inp" id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="Opcional"></div>
+        </div>
+        <div class="field"><label for="f-int">Me interesa</label>
+          <select class="sel" id="f-int" name="int">
+            ${list(cs.opciones_formulario).map((o) => `<option>${e(o)}</option>`).join('\n            ')}
+          </select>
+        </div>
+        <div class="field"><label for="f-msg">Mensaje</label><textarea id="f-msg" name="msg" required placeholder="Ej. Manguera de 1/2&quot; de 2 mallas, 1.20 m, con terminales JIC hembra"></textarea></div>
+        <p class="err" id="f-err" role="alert"></p>
+        <button class="btn btn-primary" type="submit">${icon('wa')}Enviar por WhatsApp</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-top">
+      <div>
+        <a class="logo" href="#inicio" aria-label="MOYRO, volver al inicio"><svg viewBox="0 0 250 92" aria-hidden="true"><use href="#logo"/></svg></a>
+        <div class="social">
+          ${socials}
+        </div>
+      </div>
+      <div><h4>Servicios</h4><ul>${[sv.principal?.titulo, sv.destacado?.titulo, ...list(sv.tarjetas).map((t) => t.titulo)].filter(Boolean).slice(0, 6).map((t) => `<li><a href="#servicios">${e(t)}</a></li>`).join('')}</ul></div>
+      <div><h4>Herramientas</h4><ul><li><a href="#presiones">Guía de presiones</a></li><li><a href="#calculadora">Calculadora de presión</a></li><li><a href="#calculadora">Diámetro por caudal</a></li><li><a href="#calculadora">Convertidor psi / bar</a></li></ul></div>
+      <div><h4>Visítenos</h4><ul>${[c.direccion && `<li>${e(c.direccion)}</li>`, c.ciudad && `<li>${e(c.ciudad)}</li>`, ...list(c.telefonos).slice(0, 1).map((t) => `<li><a href="tel:+${mx(t.numero)}">${e(fmtTel(t.numero))}</a></li>`), wa && `<li><a href="${waLink()}">${e(fmtTel(c.whatsapp))}</a></li>`].filter(Boolean).join('')}</ul></div>
+    </div>
+    <div class="ftr-bot"><span>© <span id="yr">${new Date().getFullYear()}</span> Mangueras y Conexiones MOYRO®. Todos los derechos reservados.</span><a href="#inicio">Volver arriba ↑</a></div>
+  </div>
+</footer>
+
+${wa ? `<a class="fab" id="fab" href="${waLink('Hola MOYRO')}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">${icon('wa')}</a>` : ''}
+
+<script>
+${js}</script>
+</body>
+</html>
+`;
+}

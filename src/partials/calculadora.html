@@ -1,0 +1,107 @@
+<div class="calc-box reveal">
+      <div class="calc-l">
+        <div class="ctabs" role="tablist" aria-label="Herramientas de cálculo">
+          <button class="ctab" role="tab" type="button" aria-selected="true" aria-controls="p-pres" id="ct-pres">Presión</button>
+          <button class="ctab" role="tab" type="button" aria-selected="false" aria-controls="p-flow" id="ct-flow" tabindex="-1">Diámetro</button>
+          <button class="ctab" role="tab" type="button" aria-selected="false" aria-controls="p-conv" id="ct-conv" tabindex="-1">Convertidor</button>
+        </div>
+
+        <div id="p-pres" role="tabpanel" aria-labelledby="ct-pres">
+          <div class="field">
+            <label for="pv">Presión de trabajo de su equipo</label>
+            <div class="row">
+              <input class="inp" id="pv" type="number" inputmode="decimal" min="0" step="any" value="3000">
+              <select class="sel" id="pu" aria-label="Unidad de presión"><option value="psi" selected>psi</option><option value="bar">bar</option><option value="mpa">MPa</option><option value="kg">kg/cm²</option></select>
+            </div>
+            <span class="hint">Búsquela en la placa o el manual del equipo, o impresa en la manguera actual.</span>
+          </div>
+          <div class="field">
+            <span class="lab" id="dlab">Diámetro interior</span>
+            <div class="pills" id="dpills" role="group" aria-labelledby="dlab"></div>
+          </div>
+          <div class="results" id="results"></div>
+          <p class="note">Valores de referencia de las normas SAE J517 y EN 853/856 a temperatura ambiente. La presión exacta depende del fabricante y las conexiones deben tener igual o mayor capacidad. Le confirmamos la manguera adecuada antes de armarla.</p>
+        </div>
+
+        <div id="p-flow" role="tabpanel" aria-labelledby="ct-flow" hidden>
+          <div class="field">
+            <label for="qv">Caudal de la bomba</label>
+            <div class="row">
+              <input class="inp" id="qv" type="number" inputmode="decimal" min="0" step="any" value="60">
+              <select class="sel" id="qu" aria-label="Unidad de caudal"><option value="lpm" selected>L/min</option><option value="gpm">GPM</option></select>
+            </div>
+          </div>
+          <div class="field">
+            <span class="lab" id="llab">Tipo de línea</span>
+            <div class="pills" id="lpills" role="group" aria-labelledby="llab">
+              <button class="pill" type="button" aria-pressed="true" data-v="4.5">Presión</button>
+              <button class="pill" type="button" aria-pressed="false" data-v="3">Retorno</button>
+              <button class="pill" type="button" aria-pressed="false" data-v="1.2">Succión</button>
+            </div>
+            <span class="hint" id="lhint">Velocidad recomendada del aceite en línea de presión: 4.5 m/s.</span>
+          </div>
+          <p class="note">Si la manguera es muy delgada para el caudal, el aceite se calienta y el sistema pierde fuerza; si es muy gruesa, se gasta de más. El cálculo usa las velocidades recomendadas por la práctica SAE J1273.</p>
+        </div>
+
+        <div id="p-conv" role="tabpanel" aria-labelledby="ct-conv" hidden>
+          <div class="conv" id="conv">
+            <div class="field"><label for="cv-psi">psi</label><input class="inp" id="cv-psi" type="number" inputmode="decimal" step="any" data-f="14.5038"></div>
+            <div class="field"><label for="cv-bar">bar</label><input class="inp" id="cv-bar" type="number" inputmode="decimal" step="any" data-f="1"></div>
+            <div class="field"><label for="cv-mpa">MPa</label><input class="inp" id="cv-mpa" type="number" inputmode="decimal" step="any" data-f="0.1"></div>
+            <div class="field"><label for="cv-kg">kg/cm²</label><input class="inp" id="cv-kg" type="number" inputmode="decimal" step="any" data-f="1.01972"></div>
+          </div>
+          <p class="note">Escriba en cualquier casilla y las demás se actualizan. 1 bar = 14.5 psi = 0.1 MPa ≈ 1.02 kg/cm².</p>
+        </div>
+      </div>
+
+      <div class="calc-r">
+        <div id="o-pres">
+          <div class="gauge">
+            <svg viewBox="0 30 400 270" role="img" aria-label="Manómetro de 0 a 450 bar que marca la presión indicada">
+              <defs>
+                <radialGradient id="face" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".8" stop-color="#F6F9F9"/><stop offset="1" stop-color="#E3ECEA"/></radialGradient>
+                <linearGradient id="bezel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F9A82"/><stop offset=".5" stop-color="#06322C"/><stop offset="1" stop-color="#0A6F5E"/></linearGradient>
+                <filter id="nsh" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#06322C" flood-opacity=".3"/></filter>
+              </defs>
+              <circle cx="200" cy="205" r="172" fill="url(#bezel)"/>
+              <circle cx="200" cy="205" r="163" fill="url(#face)"/>
+              <g id="zones"></g>
+              <path id="okarc" fill="none" stroke="#0C846F" stroke-width="5" stroke-linecap="round" opacity="0"/>
+              <g id="ticks"></g>
+              <g id="nums" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="700" font-size="18" fill="#33423F" text-anchor="middle"></g>
+              <text x="200" y="128" text-anchor="middle" font-family="Barlow, sans-serif" font-size="11" font-weight="700" fill="#5B6B68" letter-spacing="1.2">BAR</text>
+              <g id="needle" transform="rotate(-120 200 205)" filter="url(#nsh)">
+                <path d="M196.2 222 L200 62 L203.8 222 Z" fill="#FF4316"/>
+                <circle cx="200" cy="205" r="15" fill="#06322C"/>
+                <circle cx="200" cy="205" r="5" fill="#FF4316"/>
+              </g>
+            </svg>
+            <div class="read"><div class="v"><span id="gv">0</span><small>bar</small></div><div class="u" id="gu">0 psi</div></div>
+          </div>
+          <div class="verdict" id="verdict" aria-live="polite"><i class="dot"></i><div><strong id="vt"></strong><span id="vs"></span></div></div>
+        </div>
+        <div id="o-flow" hidden>
+          <div class="big-out">
+            <div class="k">Diámetro interior recomendado</div>
+            <div class="n" id="fo-in">¾″</div>
+            <div class="s" id="fo-s"></div>
+          </div>
+          <div class="pipe" aria-hidden="true">
+            <svg viewBox="0 0 360 120">
+              <rect x="0" y="20" width="360" height="80" rx="40" fill="#D3E2DF"/>
+              <rect id="pipe-in" x="10" y="35" width="340" height="50" rx="25" fill="#06322C"/>
+              <g id="drops"></g>
+            </svg>
+          </div>
+          <div class="verdict" id="fverdict" aria-live="polite"><i class="dot"></i><div><strong id="fvt"></strong><span id="fvs"></span></div></div>
+        </div>
+        <div id="o-conv" hidden>
+          <div class="big-out">
+            <div class="k">Equivale a</div>
+            <div class="n" id="co-n">0</div>
+            <div class="s" id="co-s">psi</div>
+          </div>
+          <div class="verdict" id="cverdict" aria-live="polite"><i class="dot"></i><div><strong id="cvt"></strong><span id="cvs"></span></div></div>
+        </div>
+      </div>
+    </div>

@@ -1,37 +1,46 @@
 # MOYRO web
 
-Sitio informativo de Mangueras y Conexiones MOYRO (Ciudad Guzmán, Jalisco). Es un sitio estático de una sola página, sin dependencias ni paso de compilación.
+Sitio informativo de Mangueras y Conexiones MOYRO (Ciudad Guzmán, Jalisco). Es una página única que se arma a partir de un archivo de contenido, editable desde un panel (Pages CMS).
 
-## Contenido
+## Cómo está hecho
 
-- `index.html`: el sitio completo, con estilos y scripts incluidos.
-- `img/`: fotos del cliente optimizadas en WebP y JPG, sin datos de ubicación (EXIF/GPS).
-- `vercel.json`: redirige las rutas viejas `/opcion-a/` y `/opcion-b/` a la portada y fija la caché de las imágenes.
+| Archivo | Qué es |
+|---|---|
+| `content/sitio.json` | Todos los textos, datos de contacto y rutas de fotos. Es lo que edita el panel. |
+| `img/` | Fotos originales. Las que suba el cliente también llegan aquí. |
+| `src/page.mjs` | Plantilla HTML de la página. |
+| `src/styles.css`, `src/app.js` | Estilos y animaciones, calculadora y formulario. |
+| `src/partials/` | Íconos, guía de presiones y calculadora (contenido técnico fijo). |
+| `scripts/build.mjs` | Genera `dist/`: optimiza las fotos (WebP en varios tamaños, sin datos GPS) y escribe `index.html`. |
+| `.pages.yml` | Configuración del panel de edición. |
+| `vercel.json` | Comando de build, carpeta de salida y redirecciones de las rutas viejas `/opcion-a/` y `/opcion-b/`. |
 
-Secciones: inicio, servicios, guía de presiones (corte animado de la manguera), calculadora (presión → manguera, caudal → diámetro y convertidor de unidades), sectores, proceso, nosotros, testimonios y contacto con mapa y formulario a WhatsApp.
+## Trabajar en local
 
-## Publicar en Vercel
+```
+npm install
+npm run build
+```
 
-1. En Vercel, **Add New → Project** e importar este repositorio.
-2. Framework Preset: **Other**. Sin comando de build; directorio de salida: la raíz.
-3. Cada push a `main` vuelve a publicar.
+El resultado queda en `dist/`.
 
-Para usar el dominio, en Vercel → Settings → Domains agregar `moyro.com.mx` y `www.moyro.com.mx`. En el DNS de Neubox:
+## Publicación
+
+Vercel toma la configuración de `vercel.json` (build `npm run build`, salida `dist`). Cada push a `main`, incluidos los cambios guardados desde el panel, vuelve a publicar.
+
+Dominio: en Vercel → Settings → Domains agregar `moyro.com.mx` y `www.moyro.com.mx`. En el DNS de Neubox:
 
 - `A` `@` → `76.76.21.21`
 - `CNAME` `www` → `cname.vercel-dns.com`
 
 No hay que tocar los registros `MX` del correo.
 
-## Cambiar fotos o textos
+## Panel de edición
 
-- Fotos: reemplazar el archivo en `img/` con el mismo nombre (ancho de 1600 a 2000 px, de preferencia WebP y JPG).
-- Textos, teléfonos y dirección: están en `index.html`.
-- Valores de la calculadora: el arreglo `HOSES` en el script de `index.html` (bar de trabajo por diámetro).
+Ver [GUIA-PANEL.md](GUIA-PANEL.md).
 
 ## Pendiente
 
 - Horario de atención.
 - Confirmar el correo que se mostrará (hoy aparece `mangueras.moyro@hotmail.com`, tomado del calendario).
 - Confirmar las redes sociales (@ManguerasMoyro en Facebook y X).
-- Panel para que el cliente edite textos e imágenes sin tocar código.

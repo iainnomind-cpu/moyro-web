@@ -1,0 +1,232 @@
+# Panel de edición de MOYRO (Pages CMS: https://app.pagescms.org)
+# Cada vez que se guarda un cambio, Vercel vuelve a publicar el sitio en 1 o 2 minutos.
+
+media:
+  input: img
+  output: /img
+  categories: [image]
+  rename: safe
+  maxsize: 15MB
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: sitio
+    label: Contenido del sitio
+    type: file
+    path: content/sitio.json
+    fields:
+      - name: inicio
+        label: Portada
+        type: object
+        fields:
+          - { name: etiqueta, label: Texto pequeño arriba del título, type: string }
+          - { name: titulo, label: Título, type: string, required: true }
+          - { name: titulo_resaltado, label: Final del título en naranja, type: string }
+          - { name: texto, label: Texto de presentación, type: text }
+          - name: imagen
+            label: Foto de fondo
+            type: image
+            description: Foto horizontal, de preferencia de 2000 px de ancho o más. El sitio la optimiza solo.
+          - { name: imagen_alt, label: Descripción de la foto (para buscadores y lectores de pantalla), type: string }
+          - { name: boton, label: Texto del botón de cotizar, type: string }
+          - name: cifras
+            label: Cifras
+            type: object
+            list: { max: 4, collapsible: { collapsed: true, summary: '{valor} · {texto}' } }
+            description: Si el valor es un número entero, aparece con animación de conteo.
+            fields:
+              - { name: valor, label: Valor, type: string }
+              - { name: texto, label: Texto, type: string }
+
+      - name: cinta
+        label: Cinta naranja de servicios
+        type: string
+        list: true
+
+      - name: servicios
+        label: Servicios
+        type: object
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: intro, label: Introducción, type: text }
+          - name: principal
+            label: Tarjeta grande (mangueras)
+            type: object
+            fields:
+              - { name: titulo, label: Título, type: string }
+              - { name: texto, label: Texto, type: text }
+              - { name: puntos, label: Puntos, type: string, list: true }
+              - { name: imagen, label: Foto de fondo, type: image }
+          - name: destacado
+            label: Tarjeta con foto (conexiones)
+            type: object
+            fields:
+              - { name: titulo, label: Título, type: string }
+              - { name: texto, label: Texto, type: text }
+              - { name: puntos, label: Puntos, type: string, list: true }
+              - { name: imagen, label: Foto, type: image }
+              - { name: imagen_alt, label: Descripción de la foto, type: string }
+          - name: tarjetas
+            label: Tarjetas pequeñas
+            type: object
+            list: { collapsible: { collapsed: true, summary: '{titulo}' } }
+            fields:
+              - { name: titulo, label: Título, type: string }
+              - { name: texto, label: Texto, type: text }
+              -
+                name: icono
+                label: Ícono
+                type: select
+                options:
+                  values:
+                    - { value: manguera, label: Manguera }
+                    - { value: conexion, label: Conexión }
+                    - { value: gato, label: Gato hidráulico }
+                    - { value: soldadura, label: Soldadura }
+                    - { value: sello, label: Sello / liga }
+                    - { value: aceite, label: Aceite }
+                    - { value: herramienta, label: Herramienta }
+                    - { value: calidad, label: Escudo (calidad) }
+                    - { value: servicio, label: Personas (servicio) }
+                    - { value: reloj, label: Reloj }
+              - { name: resaltar, label: Resaltar en naranja, type: boolean }
+
+      - name: presiones
+        label: Guía de presiones (títulos)
+        type: object
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: intro, label: Introducción, type: text }
+
+      - name: calculadora
+        label: Calculadora (títulos)
+        type: object
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: intro, label: Introducción, type: text }
+
+      - name: sectores
+        label: Sectores
+        type: object
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: intro, label: Introducción, type: text }
+          - { name: imagen, label: Foto de fondo, type: image }
+          - name: lista
+            label: Sectores
+            type: object
+            list: { collapsible: { collapsed: true, summary: '{titulo}' } }
+            fields:
+              - { name: titulo, label: Nombre, type: string }
+              - { name: texto, label: Texto, type: text }
+              - name: icono
+                label: Ícono
+                type: select
+                options:
+                  values:
+                    - { value: industrial, label: Fábrica }
+                    - { value: construccion, label: Maquinaria de obra }
+                    - { value: automotriz, label: Auto }
+                    - { value: camion, label: Camión }
+                    - { value: agricola, label: Tractor agrícola }
+
+      - name: proceso
+        label: Cómo trabajamos
+        type: object
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: intro, label: Introducción, type: text }
+          - name: pasos
+            label: Pasos
+            type: object
+            list: { max: 5, collapsible: { collapsed: true, summary: '{index}. {titulo}' } }
+            fields:
+              - { name: titulo, label: Título, type: string }
+              - { name: texto, label: Texto, type: text }
+
+      - name: nosotros
+        label: Acerca de nosotros
+        type: object
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: destacado, label: Frase destacada, type: text }
+          - { name: texto, label: Texto, type: text, description: Deje una línea en blanco para separar párrafos. }
+          - { name: imagen, label: Foto, type: image }
+          - { name: imagen_alt, label: Descripción de la foto, type: string }
+          - { name: etiquetas, label: Etiquetas sobre la foto, type: string, list: { max: 3 } }
+          - name: valores
+            label: Valores
+            type: object
+            list: { max: 3, collapsible: { collapsed: true, summary: '{titulo}' } }
+            fields:
+              - { name: titulo, label: Título, type: string }
+              - { name: texto, label: Texto, type: text }
+              -
+                name: icono
+                label: Ícono
+                type: select
+                options:
+                  values:
+                    - { value: manguera, label: Manguera }
+                    - { value: conexion, label: Conexión }
+                    - { value: gato, label: Gato hidráulico }
+                    - { value: soldadura, label: Soldadura }
+                    - { value: sello, label: Sello / liga }
+                    - { value: aceite, label: Aceite }
+                    - { value: herramienta, label: Herramienta }
+                    - { value: calidad, label: Escudo (calidad) }
+                    - { value: servicio, label: Personas (servicio) }
+                    - { value: reloj, label: Reloj }
+
+      - name: testimonios
+        label: Testimonios
+        type: object
+        description: Si no hay testimonios, la sección no aparece.
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - name: lista
+            label: Testimonios
+            type: object
+            list: { collapsible: { collapsed: true, summary: '{autor}' } }
+            fields:
+              - { name: texto, label: Testimonio, type: text }
+              - { name: autor, label: Nombre del cliente (opcional), type: string }
+
+      - name: contacto
+        label: Datos de contacto
+        type: object
+        fields:
+          - { name: whatsapp, label: WhatsApp (10 dígitos), type: string, required: true }
+          - { name: mensaje_whatsapp, label: Mensaje inicial de WhatsApp, type: string }
+          - name: telefonos
+            label: Teléfonos
+            type: object
+            list: { collapsible: { collapsed: true, summary: '{numero}' } }
+            fields:
+              - { name: numero, label: Número (10 dígitos), type: string }
+              - { name: etiqueta, label: Etiqueta, type: string, default: Teléfono fijo }
+          - { name: correo, label: Correo, type: string }
+          - { name: direccion, label: Calle y número, type: string, description: Se usa también para el mapa. }
+          - { name: ciudad, label: Ciudad y estado, type: string }
+          - { name: horario, label: Horario de atención, type: text, description: 'Ej. Lunes a viernes de 9:00 a 18:00. Si se deja vacío, no aparece.' }
+          - { name: facebook, label: Liga de Facebook, type: string }
+          - { name: instagram, label: Liga de Instagram, type: string }
+          - { name: x, label: Liga de X (Twitter), type: string }
+
+      - name: contacto_seccion
+        label: Sección de contacto
+        type: object
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: intro, label: Introducción, type: text }
+          - { name: opciones_formulario, label: Opciones de "Me interesa" en el formulario, type: string, list: true }
+
+      - name: seo
+        label: Google y redes (SEO)
+        type: object
+        fields:
+          - { name: titulo, label: Título de la pestaña y de Google, type: string, options: { maxlength: 70 } }
+          - { name: descripcion, label: Descripción para Google, type: text, options: { maxlength: 170 } }
