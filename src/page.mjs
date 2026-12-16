@@ -143,7 +143,7 @@ ${ticker ? `<div class="ticker" aria-hidden="true"><div class="ticker-track">${t
     </div>
     <div class="bento-sm">
       ${list(sv.tarjetas).map((t, i) => `<article class="card${t.resaltar ? ' c-orange' : ''} reveal" style="--d:${(i * 0.08).toFixed(2)}s">
-        <div class="ic">${icon(t.icono, 'manguera')}</div>
+        ${t.imagen ? `<div class="card-ph">${pic(t.imagen, { alt: t.imagen_alt, sizes: '(max-width:640px) 100vw, 300px' }).html}</div>` : `<div class="ic">${icon(t.icono, 'manguera')}</div>`}
         <h3>${e(t.titulo)}</h3>
         <p>${e(t.texto)}</p>
       </article>`).join('\n      ')}
@@ -282,6 +282,7 @@ ${quotes.length ? `<section class="quotes" aria-labelledby="h-q">
         <div class="field"><label for="f-msg">Mensaje</label><textarea id="f-msg" name="msg" required placeholder="Ej. Manguera de 1/2&quot; de 2 mallas, 1.20 m, con terminales JIC hembra"></textarea></div>
         <p class="err" id="f-err" role="alert"></p>
         <button class="btn btn-primary" type="submit">${icon('wa')}Enviar por WhatsApp</button>
+        <p class="legal">Al enviar acepta nuestro <a href="/aviso-de-privacidad">aviso de privacidad</a>.</p>
       </form>
     </div>
   </div>
@@ -301,7 +302,7 @@ ${quotes.length ? `<section class="quotes" aria-labelledby="h-q">
       <div><h4>Herramientas</h4><ul><li><a href="#presiones">Guía de presiones</a></li><li><a href="#calculadora">Calculadora de presión</a></li><li><a href="#calculadora">Diámetro por caudal</a></li><li><a href="#calculadora">Convertidor psi / bar</a></li></ul></div>
       <div><h4>Visítenos</h4><ul>${[c.direccion && `<li>${e(c.direccion)}</li>`, c.ciudad && `<li>${e(c.ciudad)}</li>`, ...list(c.telefonos).slice(0, 1).map((t) => `<li><a href="tel:+${mx(t.numero)}">${e(fmtTel(t.numero))}</a></li>`), wa && `<li><a href="${waLink()}">${e(fmtTel(c.whatsapp))}</a></li>`].filter(Boolean).join('')}</ul></div>
     </div>
-    <div class="ftr-bot"><span>© <span id="yr">${new Date().getFullYear()}</span> Mangueras y Conexiones MOYRO®. Todos los derechos reservados.</span><a href="#inicio">Volver arriba ↑</a></div>
+    <div class="ftr-bot"><span>© <span id="yr">${new Date().getFullYear()}</span> Mangueras y Conexiones MOYRO®. Todos los derechos reservados.</span><span class="ftr-links"><a href="/aviso-de-privacidad">Aviso de privacidad</a><a href="#inicio">Volver arriba ↑</a></span></div>
   </div>
 </footer>
 
@@ -309,6 +310,51 @@ ${wa ? `<a class="fab" id="fab" href="${waLink('Hola MOYRO')}" target="_blank" r
 
 <script>
 ${js}</script>
+</body>
+</html>
+`;
+}
+
+// Página del aviso de privacidad (content/aviso.json). El contenido viene del editor de texto del panel.
+export function renderAviso(d, a, { css, partials }) {
+  const c = d.contacto || {};
+  return `<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${e(a.titulo || 'Aviso de privacidad')} · Mangueras y Conexiones MOYRO</title>
+<meta name="description" content="Aviso de privacidad de Mangueras y Conexiones MOYRO, Ciudad Guzmán, Jalisco.">
+<link rel="canonical" href="https://moyro.com.mx/aviso-de-privacidad">
+<meta name="theme-color" content="#06363B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230E747A'/%3E%3Cpath d='M10 10h10l12 20 12-20h10L37 38v18H27V38z' fill='%23fff'/%3E%3Cpath d='M14 10h8l10 17 10-17h8L36 35v21h-8V35z' fill='%23FF6600'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+${css}</style>
+</head>
+<body class="legal-page">
+${partials.icons}
+<header class="hdr solid">
+  <div class="wrap hdr-in">
+    <a class="logo" href="/" aria-label="Mangueras y Conexiones MOYRO, inicio"><picture class="lg-n"><source type="image/webp" srcset="/img/logo.webp"><img src="/img/logo.png" alt="" width="640" height="185"></picture><img class="lg-l" src="/img/logo-claro.webp" alt="" width="640" height="185"></a>
+    <a class="btn btn-ghost-dark" href="/"><svg aria-hidden="true" style="transform:rotate(180deg)"><use href="#i-arrow"/></svg>Volver al sitio</a>
+  </div>
+</header>
+<main id="main" class="wrap legal-doc">
+  <span class="eyebrow">Mangueras y Conexiones MOYRO</span>
+  <h1>${e(a.titulo || 'Aviso de privacidad')}</h1>
+  ${a.actualizado ? `<p class="upd">Última actualización: ${e(a.actualizado)}</p>` : ''}
+  <div class="legal-body">
+${a.contenido || ''}
+  </div>
+</main>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-bot"><span>© ${new Date().getFullYear()} Mangueras y Conexiones MOYRO®. ${e([c.direccion, c.ciudad].filter(Boolean).join(', '))}</span><a href="/">Volver al sitio</a></div>
+  </div>
+</footer>
 </body>
 </html>
 `;

@@ -97,6 +97,8 @@ content:
                     - { value: neumatica, label: Compresor (neumática) }
                     - { value: aire, label: Copo de nieve (aire acondicionado) }
                     - { value: manometro, label: Manómetro }
+              - { name: imagen, label: Foto (opcional; si se pone, reemplaza al ícono), type: image }
+              - { name: imagen_alt, label: Descripción de la foto, type: string }
               - { name: resaltar, label: Resaltar en naranja, type: boolean }
 
       - name: presiones
@@ -286,3 +288,12 @@ content:
         fields:
           - { name: titulo, label: Título de la pestaña y de Google, type: string, options: { maxlength: 70 } }
           - { name: descripcion, label: Descripción para Google, type: text, options: { maxlength: 170 } }
+
+  - name: aviso
+    label: Aviso de privacidad
+    type: file
+    path: content/aviso.json
+    fields:
+      - { name: titulo, label: Título, type: string }
+      - { name: actualizado, label: Fecha de última actualización, type: string }
+      - { name: contenido, label: Texto del aviso, type: rich-text }

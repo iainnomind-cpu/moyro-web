@@ -4,7 +4,7 @@ import { readFile, writeFile, mkdir, rm, access } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import { render } from '../src/page.mjs';
+import { render, renderAviso } from '../src/page.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'dist');
@@ -90,4 +90,7 @@ const html = render(data, {
   }
 });
 await writeFile(path.join(out, 'index.html'), html);
+const aviso = JSON.parse(await readFile(path.join(root, 'content/aviso.json'), 'utf8'));
+await writeFile(path.join(out, 'aviso-de-privacidad.html'), renderAviso(data, aviso, { css: await read('src/styles.css'), partials: { icons: await read('src/partials/icons.html') } }));
+console.log('✓ dist/aviso-de-privacidad.html');
 console.log(`✓ dist/index.html (${(html.length / 1024).toFixed(0)} KB)`);

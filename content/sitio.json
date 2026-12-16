@@ -57,7 +57,7 @@
     "Neumática y conexiones rápidas",
     "Mangueras para hidrolavadora",
     "Aire acondicionado",
-    "Reparación de gatos hidráulicos",
+    "Reparación de gatos y pistones hidráulicos",
     "Soldadura autógena",
     "Manómetros",
     "Aceites y lubricantes"
@@ -88,10 +88,12 @@
     },
     "tarjetas": [
       {
-        "titulo": "Reparación de gatos hidráulicos",
-        "texto": "Gatos de botella y de patín: diagnóstico, cambio de sellos, empacado de tapas y puesta a punto.",
+        "titulo": "Reparación de gatos y pistones hidráulicos",
+        "texto": "Pistones hidráulicos y gatos de doble acción, de rastra, de botella y de patín: diagnóstico, cambio de sellos, empacado de tapas y puesta a punto.",
         "icono": "gato",
-        "resaltar": true
+        "resaltar": true,
+        "imagen": "/img/piston-hidraulico.png",
+        "imagen_alt": "Pistón hidráulico de doble acción"
       },
       {
         "titulo": "Soldadura autógena",
@@ -125,7 +127,7 @@
       },
       {
         "titulo": "Ligas y polypacks",
-        "texto": "Sellos, o-rings de nitrilo y vitón y polypacks para cilindros, válvulas y conexiones.",
+        "texto": "Sellos, o-rings de nitrilo, vitón y polypacks milimétricos para cilindros, válvulas y conexiones.",
         "icono": "sello",
         "resaltar": false
       },
@@ -404,8 +406,8 @@
     "intro": "Trabajamos con productos de marcas reconocidas en el mercado hidráulico.",
     "lista": [
       {
-        "nombre": "APS",
-        "logo": "/img/marcas/aps-todo-de-empaques.png"
+        "nombre": "Basurto",
+        "logo": "/img/marcas/basurto.png"
       },
       {
         "nombre": "Bardahl",
@@ -438,6 +440,10 @@
       {
         "nombre": "WD-40",
         "logo": "/img/marcas/wd40-company.png"
+      },
+      {
+        "nombre": "Instrutek",
+        "logo": "/img/marcas/instrutek.png"
       }
     ]
   },
@@ -450,7 +456,7 @@
       "Neumática y conexiones rápidas",
       "Manguera para hidrolavadora",
       "Manguera de aire acondicionado",
-      "Reparación de gato hidráulico",
+      "Reparación de gato o pistón hidráulico",
       "Soldadura autógena o adaptación",
       "Manómetros",
       "Ligas y polypacks",
