@@ -91,9 +91,7 @@
         "titulo": "Reparación de gatos y pistones hidráulicos",
         "texto": "Pistones hidráulicos y gatos de doble acción, de rastra, de botella y de patín: diagnóstico, cambio de sellos, empacado de tapas y puesta a punto.",
         "icono": "gato",
-        "resaltar": true,
-        "imagen": "/img/piston-hidraulico.png",
-        "imagen_alt": "Pistón hidráulico de doble acción"
+        "resaltar": true
       },
       {
         "titulo": "Soldadura autógena",

@@ -97,7 +97,7 @@ content:
                     - { value: neumatica, label: Compresor (neumática) }
                     - { value: aire, label: Copo de nieve (aire acondicionado) }
                     - { value: manometro, label: Manómetro }
-              - { name: imagen, label: Foto (opcional; si se pone, reemplaza al ícono), type: image }
+              - { name: imagen, label: Foto (opcional; reemplaza al ícono — úsela en todas las tarjetas o en ninguna), type: image }
               - { name: imagen_alt, label: Descripción de la foto, type: string }
               - { name: resaltar, label: Resaltar en naranja, type: boolean }
 
