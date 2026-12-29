@@ -32,12 +32,12 @@ El resultado queda en `dist/`.
 
 Vercel toma la configuración de `vercel.json` (build `npm run build`, salida `dist`). Cada push a `main`, incluidos los cambios guardados desde el panel, vuelve a publicar.
 
-Dominio: en Vercel → Settings → Domains agregar `moyro.com.mx` y `www.moyro.com.mx`. En el DNS de Neubox:
+Dominio: en Vercel → Settings → Domains agregar `manguerasmoyro.com` y `www.manguerasmoyro.com`. En el DNS de Neubox:
 
-- `A` `@` → `76.76.21.21`
-- `CNAME` `www` → `cname.vercel-dns.com`
+- `A` `@` → `216.198.79.1`
+- `CNAME` `www` → `a3249792484100e1.vercel-dns-017.com`
 
-No hay que tocar los registros `MX` del correo.
+Si Vercel muestra otros valores para el proyecto, usar los de Vercel. `moyro.com.mx` (Telmex/Triara) ya no se usa para este sitio.
 
 ## Panel de edición
 

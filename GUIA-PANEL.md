@@ -1,6 +1,6 @@
 # Guía del panel · MOYRO
 
-El sitio se administra en **`/admin`** (también funciona `/administrador`). Ejemplo: https://moyro-web.vercel.app/admin
+El sitio se administra en **`/admin`** (también funciona `/administrador`). Ejemplo: https://manguerasmoyro.com/admin
 
 ## Para quien administra el contenido
 

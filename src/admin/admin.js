@@ -159,7 +159,7 @@ const TIPOS = {
 };
 const campo = (f, prefijo = '') => TIPOS[f.tipo](f, f.ruta === undefined ? prefijo : prefijo ? `${prefijo}.${f.ruta}` : f.ruta);
 function pintarGoogle(c = $('#google')) {
-  c?.replaceChildren(h('small', {}, 'moyro.com.mx'), h('b', {}, datos.seo.titulo || ''), h('p', {}, datos.seo.descripcion || ''));
+  c?.replaceChildren(h('small', {}, 'manguerasmoyro.com'), h('b', {}, datos.seo.titulo || ''), h('p', {}, datos.seo.descripcion || ''));
 }
 
 function revisar(f, v) {

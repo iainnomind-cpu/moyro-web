@@ -60,11 +60,11 @@ export function render(d, { pic, partials, css, js }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${e(d.seo?.titulo)}</title>
 <meta name="description" content="${e(d.seo?.descripcion)}">
-<link rel="canonical" href="https://moyro.com.mx/">
+<link rel="canonical" href="https://manguerasmoyro.com/">
 <meta name="theme-color" content="#06363B">
 <meta property="og:title" content="${e(d.seo?.titulo)}">
 <meta property="og:description" content="${e(d.seo?.descripcion)}">
-<meta property="og:image" content="https://moyro.com.mx${e(ogImg || '/img/logo-og.jpg')}">
+<meta property="og:image" content="https://manguerasmoyro.com${e(ogImg || '/img/logo-og.jpg')}">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230E747A'/%3E%3Cpath d='M10 10h10l12 20 12-20h10L37 38v18H27V38z' fill='%23fff'/%3E%3Cpath d='M14 10h8l10 17 10-17h8L36 35v21h-8V35z' fill='%23FF6600'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -361,7 +361,7 @@ export function renderAviso(d, a, { css, partials }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${e(a.titulo || 'Aviso de privacidad')} · Mangueras y Conexiones MOYRO</title>
 <meta name="description" content="Aviso de privacidad de Mangueras y Conexiones MOYRO, Ciudad Guzmán, Jalisco.">
-<link rel="canonical" href="https://moyro.com.mx/aviso-de-privacidad">
+<link rel="canonical" href="https://manguerasmoyro.com/aviso-de-privacidad">
 <meta name="theme-color" content="#06363B">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230E747A'/%3E%3Cpath d='M10 10h10l12 20 12-20h10L37 38v18H27V38z' fill='%23fff'/%3E%3Cpath d='M14 10h8l10 17 10-17h8L36 35v21h-8V35z' fill='%23FF6600'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
