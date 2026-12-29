@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Administrar el sitio · MOYRO</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230E747A'/%3E%3Cpath d='M10 10h10l12 20 12-20h10L37 38v18H27V38z' fill='%23fff'/%3E%3Cpath d='M14 10h8l10 17 10-17h8L36 35v21h-8V35z' fill='%23FF6600'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<noscript><p class="aviso-js">Para administrar el sitio, active JavaScript en su navegador.</p></noscript>
+<div id="iconos" hidden></div>
+
+<main id="entrada" class="entrada" hidden>
+  <form id="f-entrar" class="caja-entrar" novalidate>
+    <img src="/img/logo.webp" alt="Mangueras y Conexiones MOYRO" width="640" height="185">
+    <h1>Administrar el sitio</h1>
+    <label for="usuario">Usuario</label>
+    <input id="usuario" name="usuario" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+    <label for="clave">Contraseña</label>
+    <div class="clave"><input id="clave" name="clave" type="password" autocomplete="current-password" required><button type="button" id="ver-clave" aria-pressed="false">Ver</button></div>
+    <p class="error" id="e-entrar" role="alert"></p>
+    <button class="b b-p" type="submit">Entrar</button>
+  </form>
+</main>
+
+<div id="panel" class="panel" hidden>
+  <header class="barra">
+    <img src="/img/logo.webp" alt="MOYRO" width="640" height="185">
+    <p id="estado" class="estado" role="status"></p>
+    <div class="barra-b">
+      <button class="b" id="deshacer" type="button" disabled>Deshacer</button>
+      <details class="mas" id="mas"><summary class="b">Más</summary>
+        <div>
+          <a href="/" target="_blank" rel="noopener">Ver el sitio publicado</a>
+          <button type="button" id="versiones">Versiones anteriores</button>
+          <button type="button" id="descartar">Descartar cambios sin publicar</button>
+          <button type="button" id="salir">Cerrar sesión</button>
+        </div>
+      </details>
+      <button class="b b-p" id="publicar" type="button" disabled>Publicar</button>
+    </div>
+  </header>
+
+  <div class="cuerpo">
+    <section class="editor" id="editor" aria-label="Editor"></section>
+    <section class="vista" id="vista" aria-label="Vista previa">
+      <div class="vista-b">
+        <p>Haga clic en la página sobre lo que quiera cambiar</p>
+        <div class="tam" role="group" aria-label="Tamaño de la vista previa">
+          <button type="button" data-ancho="1280" aria-pressed="true">Computadora</button>
+          <button type="button" data-ancho="390" aria-pressed="false">Celular</button>
+        </div>
+      </div>
+      <div class="lienzo" id="lienzo"><iframe id="marco" title="Vista previa del sitio"></iframe></div>
+    </section>
+  </div>
+  <button class="cambiar" id="cambiar" type="button">Ver cómo queda</button>
+</div>
+
+<dialog id="dialogo" aria-labelledby="d-titulo"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="/admin/admin.js"></script>
+</body>
+</html>

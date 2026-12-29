@@ -8,10 +8,13 @@ const mx = (s) => { const d = digits(s); return d.length === 10 ? '52' + d : d; 
 const fmtTel = (s) => { const d = digits(s).slice(-10); return d.length === 10 ? `${d.slice(0, 3)} ${d.slice(3, 6)} ${d.slice(6)}` : String(s ?? ''); };
 const paras = (s, cls = '') => String(s ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean).map((p) => `<p class="${cls}">${e(p)}</p>`).join('\n      ');
 const icon = (name, fallback) => `<svg aria-hidden="true"><use href="#i-${e(name || fallback)}"/></svg>`;
+const FOCO = { izquierda: '15% 50%', centro: '50% 50%', derecha: '85% 50%' };
 const ICON40 = new Set(['industrial', 'construccion', 'automotriz', 'camion', 'agricola']);
 
 export function render(d, { pic, partials, css, js }) {
   const c = d.contacto || {};
+  const en = d.encabezado || {};
+  const pie = d.pie || {};
   const wa = mx(c.whatsapp);
   const waLink = (msg) => `https://wa.me/${wa}${msg ? '?text=' + encodeURIComponent(msg) : ''}`;
   const hero = d.inicio || {};
@@ -22,17 +25,18 @@ export function render(d, { pic, partials, css, js }) {
   const te = d.testimonios || {};
   const cs = d.contacto_seccion || {};
   const ga = d.galeria || {};
-  const fotos = list(ga.fotos).filter((f) => f.imagen);
-  const vi = d.video || {};
+  const fotos = ga.oculto ? [] : list(ga.fotos).filter((f) => f.imagen);
+  const vi = d.video?.oculto ? {} : d.video || {};
   const momentos = list(vi.momentos).filter((m) => m.titulo && Number.isFinite(Number(m.segundo)));
   const mmss = (s) => `${Math.floor(Math.round(s) / 60)}:${String(Math.round(s) % 60).padStart(2, '0')}`;
   const cl = d.clientes || {};
-  const clientes = list(cl.lista).filter((x) => x.logo);
+  const clientes = cl.oculto ? [] : list(cl.lista).filter((x) => x.logo);
   const ma = d.marcas || {};
-  const marcas = list(ma.lista).filter((x) => x.logo);
+  const marcas = ma.oculto ? [] : list(ma.lista).filter((x) => x.logo);
   const logoTile = (x, hidden) => `<li${hidden ? ' aria-hidden="true"' : ''}>${pic(x.logo, { alt: hidden ? '' : x.nombre, sizes: '170px' }).html}</li>`;
-  const pasos = list(pr.pasos);
-  const quotes = list(te.lista).filter((q) => q.texto);
+  const pasos = pr.oculto ? [] : list(pr.pasos);
+  const sectores = se.oculto ? [] : list(se.lista);
+  const quotes = te.oculto ? [] : list(te.lista).filter((q) => q.texto);
   const direccion = [c.direccion, c.ciudad].filter(Boolean).join(', ');
   const mapQ = encodeURIComponent(direccion);
   const socials = [
@@ -41,9 +45,10 @@ export function render(d, { pic, partials, css, js }) {
     c.x && `<a href="${e(c.x)}" target="_blank" rel="noopener" aria-label="X (Twitter)">${icon('x')}</a>`,
     wa && `<a href="${waLink()}" target="_blank" rel="noopener" aria-label="WhatsApp">${icon('wa')}</a>`
   ].filter(Boolean).join('\n          ');
-  const nav = [
-    ['#servicios', 'Servicios'], ['#presiones', 'Presiones'], ['#calculadora', 'Calculadora'], ['#nosotros', 'Nosotros'], ['#contacto', 'Contacto']
-  ];
+  // el menú solo lleva a secciones que sí están en la página
+  const visibles = { servicios: 1, presiones: 1, calculadora: 1, nosotros: 1, contacto: 1, marcas: marcas.length, sectores: sectores.length, proceso: pasos.length, video: vi.archivo, galeria: fotos.length, clientes: clientes.length, testimonios: quotes.length };
+  const nav = (en.menu ? list(en.menu) : [['servicios', 'Servicios'], ['presiones', 'Presiones'], ['calculadora', 'Calculadora'], ['nosotros', 'Nosotros'], ['contacto', 'Contacto']].map(([destino, texto]) => ({ destino, texto })))
+    .filter((m) => m.texto && visibles[m.destino]);
   const heroImg = pic(hero.imagen, { alt: hero.imagen_alt, sizes: '100vw', eager: true });
   const ogImg = pic.url(hero.imagen, 1200);
   const ticker = list(d.cinta).map((t) => `<span>${e(t)}</span>`).join('');
@@ -78,16 +83,16 @@ ${partials.icons}
   <div class="wrap hdr-in">
     <a class="logo" href="#inicio" aria-label="Mangueras y Conexiones MOYRO, inicio"><picture class="lg-n"><source type="image/webp" srcset="/img/logo.webp"><img src="/img/logo.png" alt="" width="640" height="185"></picture><img class="lg-l" src="/img/logo-claro.webp" alt="" width="640" height="185"></a>
     <nav class="nav" id="nav" aria-label="Principal">
-      ${nav.map(([h, t]) => `<a href="${h}">${t}</a>`).join('\n      ')}
+      ${nav.map((m) => `<a href="#${e(m.destino)}">${e(m.texto)}</a>`).join('\n      ')}
     </nav>
-    <a class="btn btn-primary" href="${waLink(c.mensaje_whatsapp)}" target="_blank" rel="noopener">${icon('wa')}Cotizar por WhatsApp</a>
+    <a class="btn btn-primary" href="${waLink(c.mensaje_whatsapp)}" target="_blank" rel="noopener">${icon('wa')}${e(en.boton || 'Cotizar por WhatsApp')}</a>
     <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span></button>
   </div>
 </header>
 
 <main id="main">
 <section class="hero" id="inicio" aria-labelledby="h-hero">
-  <div class="hero-media">${heroImg.html}</div>
+  <div class="hero-media"${FOCO[hero.imagen_foco] ? ` style="--foco:${FOCO[hero.imagen_foco]}"` : ''}>${heroImg.html}</div>
   <div class="wrap">
     <div class="hero-in">
       <div>
@@ -96,7 +101,7 @@ ${partials.icons}
         <p class="hero-lead rise" style="--d:.35s">${e(hero.texto)}</p>
         <div class="hero-cta rise" style="--d:.5s">
           <a class="btn btn-primary" href="${waLink(c.mensaje_whatsapp)}" target="_blank" rel="noopener">${icon('wa')}${e(hero.boton || 'Cotizar ahora')}</a>
-          <a class="btn btn-ghost" href="#calculadora">Calcular mi manguera${icon('arrow')}</a>
+          <a class="btn btn-ghost" href="#calculadora">${e(hero.boton2 || 'Calcular mi manguera')}${icon('arrow')}</a>
         </div>
       </div>
       <aside class="hero-card rise" style="--d:.6s" aria-labelledby="h-mini">
@@ -122,7 +127,7 @@ ${ticker ? `<div class="ticker" aria-hidden="true"><div class="ticker-track">${t
 <section class="sec services" id="servicios" aria-labelledby="h-serv">
   <div class="wrap">
     <div class="sec-head">
-      <div class="reveal"><span class="eyebrow">Servicios</span><h2 id="h-serv">${e(sv.titulo)}</h2></div>
+      <div class="reveal"><span class="eyebrow">${e(sv.etiqueta || 'Servicios')}</span><h2 id="h-serv">${e(sv.titulo)}</h2></div>
       <p class="reveal" style="--d:.1s">${e(sv.intro)}</p>
     </div>
     <div class="bento">
@@ -154,7 +159,7 @@ ${ticker ? `<div class="ticker" aria-hidden="true"><div class="ticker-track">${t
   </div>
 </section>
 
-${marcas.length ? `<section class="brands" aria-labelledby="h-brands">
+${marcas.length ? `<section class="brands" id="marcas" aria-labelledby="h-brands">
   <div class="wrap">
     <div class="brands-head reveal"><h2 id="h-brands">${e(ma.titulo)}</h2>${ma.intro ? `<p>${e(ma.intro)}</p>` : ''}</div>
     <ul class="brand-grid reveal">${marcas.map((x) => logoTile(x)).join('')}</ul>
@@ -164,7 +169,7 @@ ${marcas.length ? `<section class="brands" aria-labelledby="h-brands">
 <section class="sec classes on-dark" id="presiones" aria-labelledby="h-cls">
   <div class="wrap">
     <div class="sec-head">
-      <div class="reveal"><span class="eyebrow">Guía de presiones</span><h2 id="h-cls">${e(d.presiones?.titulo)}</h2></div>
+      <div class="reveal"><span class="eyebrow">${e(d.presiones?.etiqueta || 'Guía de presiones')}</span><h2 id="h-cls">${e(d.presiones?.titulo)}</h2></div>
       <p class="reveal" style="--d:.1s">${e(d.presiones?.intro)}</p>
     </div>
     ${partials.presiones}
@@ -174,30 +179,30 @@ ${marcas.length ? `<section class="brands" aria-labelledby="h-brands">
 <section class="sec" id="calculadora" aria-labelledby="h-calc">
   <div class="wrap">
     <div class="sec-head">
-      <div class="reveal"><span class="eyebrow">Herramientas</span><h2 id="h-calc">${e(d.calculadora?.titulo)}</h2></div>
+      <div class="reveal"><span class="eyebrow">${e(d.calculadora?.etiqueta || 'Herramientas')}</span><h2 id="h-calc">${e(d.calculadora?.titulo)}</h2></div>
       <p class="reveal" style="--d:.1s">${e(d.calculadora?.intro)}</p>
     </div>
     ${partials.calculadora}
   </div>
 </section>
 
-<section class="sec sectors on-dark" aria-labelledby="h-sec">
+${sectores.length ? `<section class="sec sectors on-dark" id="sectores" aria-labelledby="h-sec">
   ${se.imagen ? `<div class="bg" aria-hidden="true">${pic(se.imagen, { alt: '', sizes: '100vw', id: 'parallax' }).html}</div>` : ''}
   <div class="wrap">
     <div class="sec-head">
-      <div class="reveal"><span class="eyebrow">Sectores</span><h2 id="h-sec">${e(se.titulo)}</h2></div>
+      <div class="reveal"><span class="eyebrow">${e(se.etiqueta || 'Sectores')}</span><h2 id="h-sec">${e(se.titulo)}</h2></div>
       <p class="reveal" style="--d:.1s">${e(se.intro)}</p>
     </div>
     <div class="sec-grid">
-      ${list(se.lista).map((s, i) => `<article class="sector reveal" style="--d:${(i * 0.08).toFixed(2)}s"><svg viewBox="0 0 ${ICON40.has(s.icono) ? 40 : 24} ${ICON40.has(s.icono) ? 40 : 24}" aria-hidden="true"><use href="#i-${e(s.icono || 'industrial')}"/></svg><h3>${e(s.titulo)}</h3><p>${e(s.texto)}</p></article>`).join('\n      ')}
+      ${sectores.map((s, i) => `<article class="sector reveal" style="--d:${(i * 0.08).toFixed(2)}s"><svg viewBox="0 0 ${ICON40.has(s.icono) ? 40 : 24} ${ICON40.has(s.icono) ? 40 : 24}" aria-hidden="true"><use href="#i-${e(s.icono || 'industrial')}"/></svg><h3>${e(s.titulo)}</h3><p>${e(s.texto)}</p></article>`).join('\n      ')}
     </div>
   </div>
-</section>
+</section>` : ''}
 
-${pasos.length ? `<section class="sec" aria-labelledby="h-proc">
+${pasos.length ? `<section class="sec" id="proceso" aria-labelledby="h-proc">
   <div class="wrap">
     <div class="sec-head">
-      <div class="reveal"><span class="eyebrow">Cómo trabajamos</span><h2 id="h-proc">${e(pr.titulo)}</h2></div>
+      <div class="reveal"><span class="eyebrow">${e(pr.etiqueta || 'Cómo trabajamos')}</span><h2 id="h-proc">${e(pr.titulo)}</h2></div>
       <p class="reveal" style="--d:.1s">${e(pr.intro)}</p>
     </div>
     <div class="steps reveal" id="steps" style="--n:${Math.min(pasos.length, 5)}">
@@ -214,7 +219,7 @@ ${pasos.length ? `<section class="sec" aria-labelledby="h-proc">
       ${list(ab.etiquetas).length ? `<figcaption>${list(ab.etiquetas).map((t) => `<span class="tag"><i></i>${e(t)}</span>`).join('')}</figcaption>` : ''}
     </figure>` : ''}
     <div>
-      <span class="eyebrow reveal">Acerca de nosotros</span>
+      <span class="eyebrow reveal">${e(ab.etiqueta || 'Acerca de nosotros')}</span>
       <h2 id="h-about" class="reveal">${e(ab.titulo)}</h2>
       ${ab.destacado ? `<p class="lede reveal">${e(ab.destacado)}</p>` : ''}
       ${paras(ab.texto, 'reveal')}
@@ -252,10 +257,10 @@ ${vi.archivo ? `<section class="sec reel on-dark" id="video" aria-labelledby="h-
   </div>
 </section>` : ''}
 
-${fotos.length ? `<section class="sec gallery" aria-labelledby="h-gal">
+${fotos.length ? `<section class="sec gallery" id="galeria" aria-labelledby="h-gal">
   <div class="wrap">
     <div class="sec-head">
-      <div class="reveal"><span class="eyebrow">Nuestro taller</span><h2 id="h-gal">${e(ga.titulo)}</h2></div>
+      <div class="reveal"><span class="eyebrow">${e(ga.etiqueta || 'Nuestro taller')}</span><h2 id="h-gal">${e(ga.titulo)}</h2></div>
       ${ga.intro ? `<p class="reveal" style="--d:.1s">${e(ga.intro)}</p>` : ''}
     </div>
     <div class="gal">
@@ -264,14 +269,14 @@ ${fotos.length ? `<section class="sec gallery" aria-labelledby="h-gal">
   </div>
 </section>` : ''}
 
-${clientes.length ? `<section class="clients" aria-labelledby="h-cli">
+${clientes.length ? `<section class="clients" id="clientes" aria-labelledby="h-cli">
   <div class="wrap"><h2 id="h-cli" class="reveal">${e(cl.titulo)}</h2></div>
   <div class="marquee reveal">
     <ul class="marquee-track">${clientes.map((x) => logoTile(x)).join('')}${clientes.map((x) => logoTile(x, true)).join('')}</ul>
   </div>
 </section>` : ''}
 
-${quotes.length ? `<section class="quotes" aria-labelledby="h-q">
+${quotes.length ? `<section class="quotes" id="testimonios" aria-labelledby="h-q">
   <div class="wrap">
     <h2 id="h-q" class="reveal">${e(te.titulo)}</h2>
     <div class="qs">
@@ -283,7 +288,7 @@ ${quotes.length ? `<section class="quotes" aria-labelledby="h-q">
 <section class="sec" id="contacto" aria-labelledby="h-cont">
   <div class="wrap">
     <div class="sec-head">
-      <div class="reveal"><span class="eyebrow">Contacto</span><h2 id="h-cont">${e(cs.titulo)}</h2></div>
+      <div class="reveal"><span class="eyebrow">${e(cs.etiqueta || 'Contacto')}</span><h2 id="h-cont">${e(cs.titulo)}</h2></div>
       <p class="reveal" style="--d:.1s">${e(cs.intro)}</p>
     </div>
     <div class="contact-grid">
@@ -298,8 +303,8 @@ ${quotes.length ? `<section class="quotes" aria-labelledby="h-q">
         ${direccion ? `<div class="map"><iframe title="Ubicación en el mapa" src="https://maps.google.com/maps?q=${mapQ}&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>` : ''}
       </div>
       <form class="form reveal" id="form" style="--d:.1s" data-wa="${wa}" novalidate>
-        <h3>Envíenos un mensaje</h3>
-        <p>Al enviar se abre WhatsApp con su mensaje listo.</p>
+        <h3>${e(cs.formulario_titulo || 'Envíenos un mensaje')}</h3>
+        <p>${e(cs.formulario_texto || 'Al enviar se abre WhatsApp con su mensaje listo.')}</p>
         <div class="two">
           <div class="field"><label for="f-name">Nombre</label><input class="inp" id="f-name" name="name" autocomplete="name" required placeholder="Su nombre"></div>
           <div class="field"><label for="f-tel">Teléfono</label><input class="inp" id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="Opcional"></div>
@@ -324,15 +329,16 @@ ${quotes.length ? `<section class="quotes" aria-labelledby="h-q">
     <div class="ftr-top">
       <div>
         <a class="logo on-dark-logo" href="#inicio" aria-label="MOYRO, volver al inicio"><img src="/img/logo-claro.webp" alt="" width="640" height="185"></a>
+        ${pie.texto ? `<p class="ftr-txt">${e(pie.texto)}</p>` : ''}
         <div class="social">
           ${socials}
         </div>
       </div>
-      <div><h4>Servicios</h4><ul>${[sv.principal?.titulo, sv.destacado?.titulo, ...list(sv.tarjetas).map((t) => t.titulo)].filter(Boolean).slice(0, 6).map((t) => `<li><a href="#servicios">${e(t)}</a></li>`).join('')}</ul></div>
-      <div><h4>Herramientas</h4><ul><li><a href="#presiones">Guía de presiones</a></li><li><a href="#calculadora">Calculadora de presión</a></li><li><a href="#calculadora">Diámetro por caudal</a></li><li><a href="#calculadora">Convertidor psi / bar</a></li></ul></div>
-      <div><h4>Visítenos</h4><ul>${[c.direccion && `<li>${e(c.direccion)}</li>`, c.ciudad && `<li>${e(c.ciudad)}</li>`, ...list(c.telefonos).slice(0, 1).map((t) => `<li><a href="tel:+${mx(t.numero)}">${e(fmtTel(t.numero))}</a></li>`), wa && `<li><a href="${waLink()}">${e(fmtTel(c.whatsapp))}</a></li>`].filter(Boolean).join('')}</ul></div>
+      <div><h4>${e(pie.titulo_servicios || 'Servicios')}</h4><ul>${[sv.principal?.titulo, sv.destacado?.titulo, ...list(sv.tarjetas).map((t) => t.titulo)].filter(Boolean).slice(0, 6).map((t) => `<li><a href="#servicios">${e(t)}</a></li>`).join('')}</ul></div>
+      <div><h4>${e(pie.titulo_herramientas || 'Herramientas')}</h4><ul><li><a href="#presiones">Guía de presiones</a></li><li><a href="#calculadora">Calculadora de presión</a></li><li><a href="#calculadora">Diámetro por caudal</a></li><li><a href="#calculadora">Convertidor psi / bar</a></li></ul></div>
+      <div><h4>${e(pie.titulo_visita || 'Visítenos')}</h4><ul>${[c.direccion && `<li>${e(c.direccion)}</li>`, c.ciudad && `<li>${e(c.ciudad)}</li>`, ...list(c.telefonos).slice(0, 1).map((t) => `<li><a href="tel:+${mx(t.numero)}">${e(fmtTel(t.numero))}</a></li>`), wa && `<li><a href="${waLink()}">${e(fmtTel(c.whatsapp))}</a></li>`].filter(Boolean).join('')}</ul></div>
     </div>
-    <div class="ftr-bot"><span>© <span id="yr">${new Date().getFullYear()}</span> Mangueras y Conexiones MOYRO®. Todos los derechos reservados.</span><span class="ftr-links"><a href="/aviso-de-privacidad">Aviso de privacidad</a><a href="#inicio">Volver arriba ↑</a></span></div>
+    <div class="ftr-bot"><span>© <span id="yr">${new Date().getFullYear()}</span> ${e(pie.derechos || 'Mangueras y Conexiones MOYRO®. Todos los derechos reservados.')}</span><span class="ftr-links"><a href="/aviso-de-privacidad">Aviso de privacidad</a><a href="#inicio">Volver arriba ↑</a></span></div>
   </div>
 </footer>
 

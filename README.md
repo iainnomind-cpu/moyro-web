@@ -1,6 +1,6 @@
 # MOYRO web
 
-Sitio informativo de Mangueras y Conexiones MOYRO (Ciudad Guzmán, Jalisco). Es una página única que se arma a partir de un archivo de contenido, editable desde un panel (Pages CMS).
+Sitio informativo de Mangueras y Conexiones MOYRO (Ciudad Guzmán, Jalisco). Es una página única que se arma a partir de un archivo de contenido, editable desde un panel propio en `/admin`.
 
 ## Cómo está hecho
 
@@ -13,7 +13,10 @@ Sitio informativo de Mangueras y Conexiones MOYRO (Ciudad Guzmán, Jalisco). Es 
 | `src/styles.css`, `src/app.js` | Estilos y animaciones, calculadora y formulario. |
 | `src/partials/` | Íconos, guía de presiones y calculadora (contenido técnico fijo). |
 | `scripts/build.mjs` | Genera `dist/`: optimiza las fotos (WebP en varios tamaños, sin datos GPS) y escribe `index.html`. |
-| `.pages.yml` | Configuración del panel de edición. |
+| `src/admin/` | Panel de edición. `secciones.js` define qué se puede editar; la vista previa usa la misma plantilla `src/page.mjs`. |
+| `api/admin.js`, `lib/admin/` | Servicio del panel (función de Vercel): acceso, validación y guardado en GitHub. |
+| `scripts/clave.mjs`, `scripts/dev.mjs` | `npm run clave` prepara la contraseña del panel; `npm run dev` sirve el sitio y el panel en local. |
+| `.pages.yml` | Panel anterior (Pages CMS). Queda solo como respaldo. |
 | `vercel.json` | Comando de build, carpeta de salida y redirecciones de las rutas viejas `/opcion-a/` y `/opcion-b/`. |
 
 ## Trabajar en local

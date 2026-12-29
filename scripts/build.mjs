@@ -102,4 +102,16 @@ await writeFile(path.join(out, 'index.html'), html);
 const aviso = JSON.parse(await readFile(path.join(root, 'content/aviso.json'), 'utf8'));
 await writeFile(path.join(out, 'aviso-de-privacidad.html'), renderAviso(data, aviso, { css: await read('src/styles.css'), partials: { icons: await read('src/partials/icons.html') } }));
 console.log('✓ dist/aviso-de-privacidad.html');
+
+// Panel de administración (/admin): usa la misma plantilla para la vista previa
+await cp(path.join(root, 'src/admin'), path.join(out, 'admin'), { recursive: true });
+await cp(path.join(root, 'src/page.mjs'), path.join(out, 'admin/page.js'));
+await writeFile(path.join(out, 'admin/recursos.json'), JSON.stringify({
+  css: await read('src/styles.css'),
+  js: await read('src/app.js'),
+  partials: { icons: await read('src/partials/icons.html'), presiones: await read('src/partials/presiones.html'), calculadora: await read('src/partials/calculadora.html') },
+  imagenes: Object.fromEntries([...manifest].map(([k, m]) => [k, { w: m.w, h: m.h, url: m.fallback }]))
+}));
+await writeFile(path.join(out, 'version.json'), JSON.stringify({ commit: process.env.VERCEL_GIT_COMMIT_SHA || 'local' }));
+console.log('✓ dist/admin');
 console.log(`✓ dist/index.html (${(html.length / 1024).toFixed(0)} KB)`);

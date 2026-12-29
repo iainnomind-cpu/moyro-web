@@ -1,38 +1,74 @@
-# Guía del panel de edición · MOYRO
+# Guía del panel · MOYRO
 
-El sitio se edita desde **Pages CMS** (https://app.pagescms.org): un panel con formularios, sin tocar código. Cada vez que se guarda un cambio, Vercel vuelve a publicar el sitio en 1 o 2 minutos.
+El sitio se administra en **`/admin`** (también funciona `/administrador`). Ejemplo: https://moyro-web.vercel.app/admin
 
-## Para el administrador (una sola vez)
+## Para quien administra el contenido
 
-1. Entrar a https://app.pagescms.org y elegir **Sign in with GitHub** con la cuenta dueña del repositorio `moyro-web`.
-2. Cuando lo pida, **instalar la GitHub App de Pages CMS** y darle acceso solo al repositorio `moyro-web`.
-3. Buscar `moyro-web` y abrirlo (rama `main`). Debe aparecer **Contenido del sitio** en el menú.
-4. Ir a **Collaborators → Invite collaborator** y escribir el correo del cliente. El cliente **no necesita cuenta de GitHub**.
+1. Entre a `/admin` y escriba su usuario y contraseña.
+2. **Haga clic en la página, sobre lo que quiera cambiar.** A la izquierda se abre el campo correspondiente. También puede elegir la sección en la lista.
+3. Escriba el cambio. La página de la derecha se actualiza al momento, pero **sus clientes todavía no lo ven**.
+4. Presione **Publicar**. En 1 o 2 minutos el cambio está en el sitio y el panel se lo avisa.
 
-## Para el cliente
+Desde el celular es igual: primero aparece la lista, y el botón **Ver cómo queda** muestra la página.
 
-1. Abrir el correo de invitación de Pages CMS y entrar con **ese mismo correo**.
-2. En el menú, abrir **Contenido del sitio**. Ahí están todas las secciones: Portada, Servicios, Sectores, Cómo trabajamos, Acerca de nosotros, Video del taller, Galería del taller, Clientes, Marcas, Testimonios, Datos de contacto y Google (SEO).
-3. Cambiar lo que se necesite y presionar **Save** (Guardar).
-4. Esperar 1 o 2 minutos y recargar el sitio.
+### Qué se puede cambiar
+
+- Menú y botón de arriba, portada, cinta naranja y pie de página.
+- Todas las fotos: portada, servicios, sectores, nosotros, galería, y logos de marcas y clientes.
+- Servicios, sectores, pasos, valores, cifras y testimonios: agregar, quitar y cambiar el orden con las flechas.
+- WhatsApp, teléfonos, correo, horario, dirección (también mueve el mapa) y redes sociales.
+- Ocultar una sección completa sin borrarla: marcas, sectores, cómo trabajamos, video, galería, clientes y testimonios.
+- El título y la descripción que aparecen en Google.
 
 ### Fotos
 
-- En cualquier campo de foto, presionar el recuadro de la imagen para **subir una nueva** o elegir una ya subida.
-- Se puede subir la foto tal como sale del celular: el sitio la recorta de tamaño, la convierte a un formato ligero y le quita la ubicación GPS de forma automática.
-- Para la portada conviene una foto **horizontal**, con el motivo principal hacia la derecha, porque el texto va del lado izquierdo.
-- Escribir siempre una **descripción de la foto** (ayuda a Google y a personas con lectores de pantalla).
+- Súbalas tal como salen del celular. El panel las reduce y les quita la ubicación.
+- Para la portada use una foto **horizontal**, con lo importante hacia la derecha: el texto va del lado izquierdo.
+- Una marca, un cliente o una foto de galería **sin imagen no aparece** en la página.
 
-### Detalles útiles
+### Si se equivoca
 
-- **Teléfonos y WhatsApp:** escribir los 10 dígitos; el sitio les da formato solo.
-- **Horario:** si se deja vacío, no aparece en la página.
-- **Testimonios, galería, clientes y marcas:** si se borran todos los elementos, la sección desaparece.
-- **Logos de clientes y marcas:** de preferencia con fondo blanco o transparente.
-- **Tarjetas de servicios y sectores:** se pueden agregar, quitar y reordenar arrastrando; cada una tiene un ícono a elegir.
-- **Párrafos:** en "Acerca de nosotros", una línea en blanco separa párrafos.
-- La **guía de presiones** y la **calculadora** son técnicas y no se editan desde el panel (sus títulos sí).
+- **Deshacer** regresa el último cambio, y puede presionarlo varias veces.
+- **Más → Descartar cambios sin publicar** deja todo como está en el sitio.
+- **Más → Versiones anteriores** muestra lo que ya se había publicado. Elija una, revísela y presione Publicar para regresar a ella.
+- Si cierra la ventana sin publicar, los cambios lo esperan en ese mismo equipo.
 
-### Si algo sale mal
+### Cuándo pedir ayuda
 
-Cada cambio queda guardado en el historial de GitHub, así que cualquier versión anterior se puede recuperar. Si el sitio no se actualiza después de unos minutos, revisar en Vercel → Deployments si la última publicación marcó error.
+Para cambiar el logo o el archivo del video, la parte técnica de la guía de presiones y la calculadora, el aviso de privacidad, los colores, o para agregar secciones o funciones nuevas.
+
+---
+
+## Para soporte: activar el panel (una sola vez)
+
+El panel guarda los cambios en este repositorio. Necesita tres variables en Vercel.
+
+**1. Permiso de GitHub.** Con la cuenta dueña del repositorio, en https://github.com/settings/personal-access-tokens/new
+
+- *Repository access*: **Only select repositories** → `moyro-web`
+- *Permissions → Repository permissions → Contents*: **Read and write**
+- Anote la fecha de vencimiento: ese día el panel deja de guardar hasta que se ponga un permiso nuevo.
+
+**2. Contraseña.** En la carpeta del proyecto, ejecute `npm run clave`, escriba la contraseña y copie el texto que aparece. La contraseña no se guarda en ningún archivo.
+
+**3. Variables.** En Vercel → proyecto → Settings → Environment Variables, para *Production*:
+
+| Nombre | Valor |
+|---|---|
+| `ADMIN_USUARIO` | El usuario para entrar, por ejemplo `miriam` |
+| `ADMIN_CLAVE_HASH` | El texto que dio `npm run clave` |
+| `GITHUB_TOKEN` | El permiso del paso 1 (márquelo como *Sensitive*) |
+
+**4.** Vuelva a publicar (Deployments → ⋯ → Redeploy), entre a `/admin` y haga un cambio pequeño de prueba.
+
+### Mantenimiento
+
+- **Cambiar la contraseña:** repita el paso 2, reemplace `ADMIN_CLAVE_HASH` y vuelva a publicar. Se cierran todas las sesiones abiertas.
+- **«El permiso para guardar en GitHub venció»:** repita el paso 1, reemplace `GITHUB_TOKEN` y vuelva a publicar.
+- **El sitio no se actualiza:** revise en Vercel → Deployments si la última publicación marcó error.
+- **No use Pages CMS y este panel a la vez.** `.pages.yml` queda solo como respaldo y no conoce los campos nuevos de encabezado y pie.
+- **Agregar un campo editable:** `src/admin/secciones.js` y su uso en `src/page.mjs`.
+
+### Probar en la computadora
+
+Cree `.env.local` con `ADMIN_USUARIO`, `ADMIN_CLAVE_HASH` y `ADMIN_CARPETA` (una **copia** de la carpeta del proyecto con `content/` e `img/`). Después `npm run build` y `npm run dev`. Así los cambios se guardan en esa copia y no en GitHub.

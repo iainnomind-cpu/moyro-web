@@ -24,6 +24,16 @@
     "x": "https://x.com/ManguerasMoyro",
     "instagram": ""
   },
+  "encabezado": {
+    "menu": [
+      { "texto": "Servicios", "destino": "servicios" },
+      { "texto": "Presiones", "destino": "presiones" },
+      { "texto": "Calculadora", "destino": "calculadora" },
+      { "texto": "Nosotros", "destino": "nosotros" },
+      { "texto": "Contacto", "destino": "contacto" }
+    ],
+    "boton": "Cotizar por WhatsApp"
+  },
   "inicio": {
     "etiqueta": "Ciudad Guzmán, Jalisco",
     "titulo": "Mangueras y conexiones para",
@@ -460,6 +470,13 @@
         "logo": "/img/marcas/instrutek.png"
       }
     ]
+  },
+  "pie": {
+    "texto": "",
+    "titulo_servicios": "Servicios",
+    "titulo_herramientas": "Herramientas",
+    "titulo_visita": "Visítenos",
+    "derechos": "Mangueras y Conexiones MOYRO®. Todos los derechos reservados."
   },
   "contacto_seccion": {
     "titulo": "Cotice su manguera hoy",
