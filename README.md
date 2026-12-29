@@ -8,6 +8,7 @@ Sitio informativo de Mangueras y Conexiones MOYRO (Ciudad Guzmán, Jalisco). Es 
 |---|---|
 | `content/sitio.json` | Todos los textos, datos de contacto y rutas de fotos. Es lo que edita el panel. |
 | `img/` | Fotos originales. Las que suba el cliente también llegan aquí. |
+| `video/` | Video del taller, vertical 9:16 a 720×1280 y ~12 MB, con el audio 10 dB más bajo que el original. Para cambiarlo: subir el nuevo con otro nombre (el anterior queda en caché 30 días) y ajustar `video` en `content/sitio.json` (archivo, duración, portada y segundos de cada tema). |
 | `src/page.mjs` | Plantilla HTML de la página. |
 | `src/styles.css`, `src/app.js` | Estilos y animaciones, calculadora y formulario. |
 | `src/partials/` | Íconos, guía de presiones y calculadora (contenido técnico fijo). |

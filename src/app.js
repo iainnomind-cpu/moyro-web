@@ -261,6 +261,78 @@
   if('IntersectionObserver' in window){ var io2 = new IntersectionObserver(function(es){ if(es[0].isIntersecting){ startGauge(); io2.disconnect(); } }, {threshold:.35}); io2.observe($('.gauge')); } else startGauge();
 
 
+  /* ===== video del taller: empieza solo al llegar a él =====
+     Los navegadores bloquean el sonido hasta que el visitante toca la página:
+     se intenta con sonido y, si no se permite, arranca en silencio. */
+  var rv = $('#reel-v');
+  if(rv){
+    var rf = $('#reel'), rErr = $('#reel-err'), rBtns = $$('.reel-list button'), pp = $('#reel-pp'), snd = $('#reel-snd');
+    var auto = !reduce && !(navigator.connection && navigator.connection.saveData);
+    var userPaused = false, userMuted = false;
+    var label = function(b, ic, t){ $('use', b).setAttribute('href', '#i-' + ic); $('span', b).textContent = t; };
+    var sync = function(){
+      label(pp, rv.paused ? 'play' : 'pausa', rv.paused ? 'Reproducir' : 'Pausar');
+      label(snd, rv.muted ? 'mudo' : 'sonido', rv.muted ? 'Activar sonido' : 'Silenciar');
+    };
+    rv.controls = false;
+    var playReel = function(t){
+      rErr.textContent = '';
+      if(rv.error) rv.load();
+      if(!rf.classList.contains('on')) rf.classList.add('wait');
+      if(t != null){
+        if(rv.readyState > 0) rv.currentTime = t;
+        else rv.addEventListener('loadedmetadata', function(){ rv.currentTime = t; }, {once:true});
+      }
+      rv.muted = userMuted;
+      var p = rv.play();
+      if(p) p.catch(function(e){
+        if(e.name === 'NotAllowedError' && !rv.muted){
+          rv.muted = true;
+          rv.play().catch(function(){ rf.classList.remove('wait'); });
+        } else rf.classList.remove('wait');
+      });
+    };
+    var userPlay = function(t){ userPaused = false; playReel(t); };
+    var toggle = function(){ if(rv.paused) userPlay(null); else { userPaused = true; rv.pause(); } };
+    $('#reel-play').addEventListener('click', function(){ userPlay(null); });
+    pp.addEventListener('click', toggle);
+    rv.addEventListener('click', toggle);
+    snd.addEventListener('click', function(){
+      userMuted = !rv.muted; rv.muted = userMuted;
+      if(!userMuted && rv.paused) userPlay(null);
+    });
+    rBtns.forEach(function(b){
+      b.addEventListener('click', function(){
+        userPlay(+b.getAttribute('data-t'));
+        var r = rf.getBoundingClientRect();
+        if(r.top < hdr.offsetHeight || r.bottom > innerHeight) rf.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'center'});
+      });
+    });
+    ['play', 'pause', 'volumechange'].forEach(function(n){ rv.addEventListener(n, sync); });
+    rv.addEventListener('playing', function(){
+      var hadFocus = document.activeElement === $('#reel-play');
+      rf.classList.remove('wait'); rf.classList.add('on');
+      if(hadFocus) pp.focus({preventScroll:true});
+    });
+    rv.addEventListener('timeupdate', function(){
+      var on = null;
+      rBtns.forEach(function(b){ if(rv.currentTime >= +b.getAttribute('data-t') - .1) on = b; });
+      rBtns.forEach(function(b){ if(b === on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    });
+    rv.addEventListener('error', function(){
+      rf.classList.remove('wait', 'on');
+      rErr.textContent = 'No se pudo cargar el video. Revise su conexión e intente de nuevo.';
+    });
+    sync();
+    /* arranca con medio video a la vista, se pausa al salir de la pantalla y esconde el botón flotante para no taparlo */
+    if('IntersectionObserver' in window) new IntersectionObserver(function(es){
+      var e = es[es.length - 1];
+      if(fab) fab.classList.toggle('away', e.isIntersecting);
+      if(!e.isIntersecting){ if(!rv.paused) rv.pause(); }
+      else if(e.intersectionRatio >= .5 && auto && !userPaused && rv.paused && !rv.error) playReel(null);
+    }, {threshold:[0, .5]}).observe(rf);
+  }
+
   /* ===== formulario → WhatsApp ===== */
   $('#form').addEventListener('submit', function(e){
     e.preventDefault();

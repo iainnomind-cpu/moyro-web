@@ -23,6 +23,9 @@ export function render(d, { pic, partials, css, js }) {
   const cs = d.contacto_seccion || {};
   const ga = d.galeria || {};
   const fotos = list(ga.fotos).filter((f) => f.imagen);
+  const vi = d.video || {};
+  const momentos = list(vi.momentos).filter((m) => m.titulo && Number.isFinite(Number(m.segundo)));
+  const mmss = (s) => `${Math.floor(Math.round(s) / 60)}:${String(Math.round(s) % 60).padStart(2, '0')}`;
   const cl = d.clientes || {};
   const clientes = list(cl.lista).filter((x) => x.logo);
   const ma = d.marcas || {};
@@ -221,6 +224,33 @@ ${pasos.length ? `<section class="sec" aria-labelledby="h-proc">
     </div>
   </div>
 </section>
+
+${vi.archivo ? `<section class="sec reel on-dark" id="video" aria-labelledby="h-reel">
+  <div class="wrap reel-in">
+    <div class="reel-head reveal">
+      <span class="eyebrow">${e(vi.etiqueta || 'En video')}</span>
+      <h2 id="h-reel">${e(vi.titulo)}</h2>
+      ${vi.intro ? `<p>${e(vi.intro)}</p>` : ''}
+    </div>
+    <div class="reel-media reveal" style="--d:.1s">
+      <div class="reel-frame" id="reel">
+        <video id="reel-v" src="${e(vi.archivo)}" width="720" height="1280" preload="none" playsinline loop controls aria-label="${e(vi.descripcion || vi.titulo)}"></video>
+        <button class="reel-cover" id="reel-play" type="button" aria-label="Reproducir video${vi.duracion ? `, dura ${e(vi.duracion)}` : ''}">
+          ${pic(vi.portada, { alt: '', sizes: '(max-width:900px) 340px, 380px' }).html}
+          <span class="reel-bar"><span class="reel-ic">${icon('play')}</span><span>Ver video</span>${vi.duracion ? `<span class="reel-t">${e(vi.duracion)}</span>` : ''}</span>
+        </button>
+      </div>
+      <div class="reel-ctl">
+        <button type="button" id="reel-pp">${icon('play')}<span>Reproducir</span></button>
+        <button type="button" id="reel-snd">${icon('mudo')}<span>Activar sonido</span></button>
+      </div>
+      <p class="reel-err" id="reel-err" role="status"></p>
+    </div>
+    ${momentos.length ? `<ol class="reel-list reveal" style="--d:.15s" aria-label="Partes del video">
+      ${momentos.map((m) => `<li><button type="button" data-t="${Number(m.segundo)}">${icon(m.icono, 'manguera')}<span>${e(m.titulo)}</span><time>${mmss(Number(m.segundo))}</time></button></li>`).join('\n      ')}
+    </ol>` : ''}
+  </div>
+</section>` : ''}
 
 ${fotos.length ? `<section class="sec gallery" aria-labelledby="h-gal">
   <div class="wrap">

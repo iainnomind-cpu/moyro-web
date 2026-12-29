@@ -12,7 +12,7 @@ El sitio se edita desde **Pages CMS** (https://app.pagescms.org): un panel con f
 ## Para el cliente
 
 1. Abrir el correo de invitación de Pages CMS y entrar con **ese mismo correo**.
-2. En el menú, abrir **Contenido del sitio**. Ahí están todas las secciones: Portada, Servicios, Sectores, Cómo trabajamos, Acerca de nosotros, Galería del taller, Clientes, Marcas, Testimonios, Datos de contacto y Google (SEO).
+2. En el menú, abrir **Contenido del sitio**. Ahí están todas las secciones: Portada, Servicios, Sectores, Cómo trabajamos, Acerca de nosotros, Video del taller, Galería del taller, Clientes, Marcas, Testimonios, Datos de contacto y Google (SEO).
 3. Cambiar lo que se necesite y presionar **Save** (Guardar).
 4. Esperar 1 o 2 minutos y recargar el sitio.
 

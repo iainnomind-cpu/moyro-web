@@ -1,6 +1,6 @@
 // Arma el sitio en dist/: lee content/sitio.json, optimiza las fotos y genera index.html.
 // Uso: npm run build
-import { readFile, writeFile, mkdir, rm, access } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, rm, access, cp } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
@@ -47,6 +47,15 @@ for (const src of srcs) {
   await sharp(file, { failOn: 'none' }).rotate().resize({ width: fw, withoutEnlargement: true }).flatten({ background: '#ffffff' }).jpeg({ quality: 80, progressive: true, mozjpeg: true }).toFile(path.join(out, fallback));
   manifest.set(src, { w: ow, h: oh, variants, fallback });
   console.log(`✓ ${src} → ${variants.length} tamaños`);
+}
+
+// Video del taller: se copia tal cual (ya viene comprimido para web)
+if (data.video?.archivo) {
+  const src = data.video.archivo;
+  try {
+    await cp(path.join(root, src), path.join(out, src));
+    console.log(`✓ ${src}`);
+  } catch { console.warn(`! No existe el video ${src}; la sección se omite.`); data.video.archivo = ''; }
 }
 
 // Logo original: versión normal y versión con letras blancas para fondos oscuros

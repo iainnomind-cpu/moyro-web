@@ -227,6 +227,22 @@
       }
     ]
   },
+  "video": {
+    "etiqueta": "En video",
+    "titulo": "MOYRO en un minuto",
+    "intro": "Gatos hidráulicos, conexiones, mangueras prensadas y soldadura: vea cómo lo hacemos todos los días en nuestro taller. Elija un tema para ir directo a esa parte.",
+    "archivo": "/video/moyro-reel.mp4",
+    "duracion": "1:10",
+    "portada": "/img/reel-portada.jpg",
+    "descripcion": "Video del taller de MOYRO: reparación de gatos hidráulicos, conexiones, elaboración y prensado de mangueras y soldadura autógena",
+    "momentos": [
+      { "titulo": "Reparación de gatos hidráulicos", "segundo": 2.8, "icono": "gato" },
+      { "titulo": "Conexiones para manguera", "segundo": 23.9, "icono": "conexion" },
+      { "titulo": "Elaboración de mangueras", "segundo": 38, "icono": "manguera" },
+      { "titulo": "Prensado a la medida", "segundo": 47, "icono": "herramienta" },
+      { "titulo": "Soldadura autógena", "segundo": 58, "icono": "soldadura" }
+    ]
+  },
   "galeria": {
     "titulo": "Así trabajamos en el taller",
     "intro": "Armamos, soldamos y reparamos aquí mismo, en Ciudad Guzmán.",
