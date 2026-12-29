@@ -270,19 +270,21 @@ ${vi.archivo ? `<section class="sec reel on-dark" id="video" aria-labelledby="h-
       <div class="reel-frame" id="reel">
         <video id="reel-v" src="${e(vi.archivo)}" width="720" height="1280" preload="none" playsinline loop controls aria-label="${e(vi.descripcion || vi.titulo)}"></video>
         <button class="reel-cover" id="reel-play" type="button" aria-label="Reproducir video${vi.duracion ? `, dura ${e(vi.duracion)}` : ''}">
-          ${pic(vi.portada, { alt: '', sizes: '(max-width:900px) 340px, 380px' }).html}
+          ${pic(vi.portada, { alt: '', sizes: '(max-width:900px) 360px, 440px' }).html}
           <span class="reel-bar"><span class="reel-ic">${icon('play')}</span><span>Ver video</span>${vi.duracion ? `<span class="reel-t">${e(vi.duracion)}</span>` : ''}</span>
         </button>
       </div>
+      <p class="reel-err" id="reel-err" role="status"></p>
+    </div>
+    <div class="reel-panel reveal" style="--d:.15s">
       <div class="reel-ctl">
         <button type="button" id="reel-pp">${icon('play')}<span>Reproducir</span></button>
         <button type="button" id="reel-snd">${icon('mudo')}<span>Activar sonido</span></button>
       </div>
-      <p class="reel-err" id="reel-err" role="status"></p>
-    </div>
-    ${momentos.length ? `<ol class="reel-list reveal" style="--d:.15s" aria-label="Partes del video">
+      ${momentos.length ? `<ol class="reel-list" aria-label="Partes del video">
       ${momentos.map((m) => `<li><button type="button" data-t="${Number(m.segundo)}">${icon(m.icono, 'manguera')}<span>${e(m.titulo)}</span><time>${mmss(Number(m.segundo))}</time></button></li>`).join('\n      ')}
     </ol>` : ''}
+    </div>
   </div>
 </section>` : ''}
 
