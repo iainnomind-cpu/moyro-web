@@ -11,6 +11,31 @@ const icon = (name, fallback) => `<svg aria-hidden="true"><use href="#i-${e(name
 const FOCO = { izquierda: '15% 50%', centro: '50% 50%', derecha: '85% 50%' };
 const ICON40 = new Set(['industrial', 'construccion', 'automotriz', 'camion', 'agricola']);
 
+// Dirección pública del sitio (también la usa scripts/build.mjs para el sitemap)
+export const SITIO = 'https://manguerasmoyro.com';
+
+// Datos del negocio para buscadores (schema.org). Salen de lo mismo que se ve en la sección de contacto.
+function datosNegocio(d, { wa, imagen }) {
+  const c = d.contacto || {};
+  const [localidad, estado] = String(c.ciudad ?? '').split(',').map((x) => x.trim());
+  const tels = [...new Set([...list(c.telefonos).map((t) => mx(t.numero)), wa])].filter((t) => /^52\d{10}$/.test(t)).map((t) => `+${t}`);
+  const redes = [c.facebook, c.instagram, c.x].filter(Boolean);
+  const nombre = 'Mangueras y Conexiones MOYRO';
+  const grafo = [
+    { '@type': 'WebSite', '@id': `${SITIO}/#sitio`, url: `${SITIO}/`, name: nombre, alternateName: 'MOYRO', inLanguage: 'es-MX', publisher: { '@id': `${SITIO}/#negocio` } },
+    {
+      '@type': 'LocalBusiness', '@id': `${SITIO}/#negocio`, name: nombre, url: `${SITIO}/`,
+      description: d.seo?.descripcion || undefined,
+      logo: `${SITIO}/img/logo.png`, image: `${SITIO}${imagen || '/img/logo-og.jpg'}`,
+      telephone: tels.length ? tels : undefined, email: c.correo || undefined,
+      address: c.direccion ? { '@type': 'PostalAddress', streetAddress: c.direccion, addressLocality: localidad || undefined, addressRegion: estado || undefined, postalCode: /guzm[aá]n/i.test(localidad) ? '49000' : undefined, addressCountry: 'MX' } : undefined,
+      sameAs: redes.length ? redes : undefined
+    }
+  ];
+  // «<» se escapa para que ningún texto pueda cerrar la etiqueta script
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': grafo }).replace(/</g, '\\u003c');
+}
+
 export function render(d, { pic, partials, css, js }) {
   const c = d.contacto || {};
   const en = d.encabezado || {};
@@ -60,12 +85,16 @@ export function render(d, { pic, partials, css, js }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${e(d.seo?.titulo)}</title>
 <meta name="description" content="${e(d.seo?.descripcion)}">
-<link rel="canonical" href="https://manguerasmoyro.com/">
+<link rel="canonical" href="${SITIO}/">
 <meta name="theme-color" content="#06363B">
 <meta property="og:title" content="${e(d.seo?.titulo)}">
 <meta property="og:description" content="${e(d.seo?.descripcion)}">
-<meta property="og:image" content="https://manguerasmoyro.com${e(ogImg || '/img/logo-og.jpg')}">
+<meta property="og:image" content="${SITIO}${e(ogImg || '/img/logo-og.jpg')}">
 <meta property="og:type" content="website">
+<meta property="og:url" content="${SITIO}/">
+<meta property="og:site_name" content="Mangueras y Conexiones MOYRO">
+<meta property="og:locale" content="es_MX">
+<script type="application/ld+json">${datosNegocio(d, { wa, imagen: ogImg })}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230E747A'/%3E%3Cpath d='M10 10h10l12 20 12-20h10L37 38v18H27V38z' fill='%23fff'/%3E%3Cpath d='M14 10h8l10 17 10-17h8L36 35v21h-8V35z' fill='%23FF6600'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -361,7 +390,7 @@ export function renderAviso(d, a, { css, partials }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${e(a.titulo || 'Aviso de privacidad')} · Mangueras y Conexiones MOYRO</title>
 <meta name="description" content="Aviso de privacidad de Mangueras y Conexiones MOYRO, Ciudad Guzmán, Jalisco.">
-<link rel="canonical" href="https://manguerasmoyro.com/aviso-de-privacidad">
+<link rel="canonical" href="${SITIO}/aviso-de-privacidad">
 <meta name="theme-color" content="#06363B">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230E747A'/%3E%3Cpath d='M10 10h10l12 20 12-20h10L37 38v18H27V38z' fill='%23fff'/%3E%3Cpath d='M14 10h8l10 17 10-17h8L36 35v21h-8V35z' fill='%23FF6600'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">

@@ -4,7 +4,7 @@ import { readFile, writeFile, mkdir, rm, access, cp } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import { render, renderAviso } from '../src/page.mjs';
+import { render, renderAviso, SITIO } from '../src/page.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'dist');
@@ -102,6 +102,16 @@ await writeFile(path.join(out, 'index.html'), html);
 const aviso = JSON.parse(await readFile(path.join(root, 'content/aviso.json'), 'utf8'));
 await writeFile(path.join(out, 'aviso-de-privacidad.html'), renderAviso(data, aviso, { css: await read('src/styles.css'), partials: { icons: await read('src/partials/icons.html') } }));
 console.log('✓ dist/aviso-de-privacidad.html');
+
+// Para buscadores. /admin no se bloquea aquí: lleva «noindex», y Google tiene que poder leerlo
+await writeFile(path.join(out, 'robots.txt'), `User-agent: *\nDisallow: /api/\n\nSitemap: ${SITIO}/sitemap.xml\n`);
+await writeFile(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>${SITIO}/</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>
+  <url><loc>${SITIO}/aviso-de-privacidad</loc></url>
+</urlset>
+`);
+console.log('✓ dist/robots.txt, dist/sitemap.xml');
 
 // Panel de administración (/admin): usa la misma plantilla para la vista previa
 await cp(path.join(root, 'src/admin'), path.join(out, 'admin'), { recursive: true });

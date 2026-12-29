@@ -12,7 +12,7 @@ Sitio informativo de Mangueras y Conexiones MOYRO (Ciudad Guzmán, Jalisco). Es 
 | `src/page.mjs` | Plantilla HTML de la página. |
 | `src/styles.css`, `src/app.js` | Estilos y animaciones, calculadora y formulario. |
 | `src/partials/` | Íconos, guía de presiones y calculadora (contenido técnico fijo). |
-| `scripts/build.mjs` | Genera `dist/`: optimiza las fotos (WebP en varios tamaños, sin datos GPS) y escribe `index.html`. |
+| `scripts/build.mjs` | Genera `dist/`, `robots.txt` y `sitemap.xml`: optimiza las fotos (WebP en varios tamaños, sin datos GPS) y escribe `index.html`. |
 | `src/admin/` | Panel de edición. `secciones.js` define qué se puede editar; la vista previa usa la misma plantilla `src/page.mjs`. |
 | `api/admin.js`, `lib/admin/` | Servicio del panel (función de Vercel): acceso, validación y guardado en GitHub. |
 | `scripts/clave.mjs`, `scripts/dev.mjs` | `npm run clave` prepara la contraseña del panel; `npm run dev` sirve el sitio y el panel en local. |
