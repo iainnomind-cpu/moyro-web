@@ -26,13 +26,28 @@
   },
   "encabezado": {
     "menu": [
-      { "texto": "Servicios", "destino": "servicios" },
-      { "texto": "Presiones", "destino": "presiones" },
-      { "texto": "Calculadora", "destino": "calculadora" },
-      { "texto": "Nosotros", "destino": "nosotros" },
-      { "texto": "Contacto", "destino": "contacto" }
+      {
+        "texto": "Servicios",
+        "destino": "servicios"
+      },
+      {
+        "texto": "Presiones",
+        "destino": "presiones"
+      },
+      {
+        "texto": "Calculadora",
+        "destino": "calculadora"
+      },
+      {
+        "texto": "Nosotros",
+        "destino": "nosotros"
+      },
+      {
+        "texto": "Contacto",
+        "destino": "contacto"
+      }
     ],
-    "boton": "Cotizar por WhatsApp"
+    "boton": "Cotizar WhatsApp"
   },
   "inicio": {
     "etiqueta": "Ciudad Guzmán, Jalisco",
@@ -246,11 +261,31 @@
     "portada": "/img/reel-portada.jpg",
     "descripcion": "Video del taller de MOYRO: reparación de gatos hidráulicos, conexiones, elaboración y prensado de mangueras y soldadura autógena",
     "momentos": [
-      { "titulo": "Reparación de gatos hidráulicos", "segundo": 2.8, "icono": "gato" },
-      { "titulo": "Conexiones para manguera", "segundo": 23.9, "icono": "conexion" },
-      { "titulo": "Elaboración de mangueras", "segundo": 38, "icono": "manguera" },
-      { "titulo": "Prensado a la medida", "segundo": 47, "icono": "herramienta" },
-      { "titulo": "Soldadura autógena", "segundo": 58, "icono": "soldadura" }
+      {
+        "titulo": "Reparación de gatos hidráulicos",
+        "segundo": 2.8,
+        "icono": "gato"
+      },
+      {
+        "titulo": "Conexiones para manguera",
+        "segundo": 23.9,
+        "icono": "conexion"
+      },
+      {
+        "titulo": "Elaboración de mangueras",
+        "segundo": 38,
+        "icono": "manguera"
+      },
+      {
+        "titulo": "Prensado a la medida",
+        "segundo": 47,
+        "icono": "herramienta"
+      },
+      {
+        "titulo": "Soldadura autógena",
+        "segundo": 58,
+        "icono": "soldadura"
+      }
     ]
   },
   "galeria": {
